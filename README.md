@@ -27,7 +27,7 @@ presented that way.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The entire site — HTML, CSS and JS in one file (~143 KB) |
+| `index.html` | The entire site — HTML, CSS and JS in one file (~146 KB) |
 | `dr_lokesh_professor_new.png` | Profile photo used in the teacher section |
 | `render.yaml` | Render Blueprint for a static deploy |
 | `robots.txt` | Allows all crawlers |
@@ -48,10 +48,13 @@ describes the same subject as an IPCC with a separate practical: **4 credits,
 
 The page keeps both facts visible:
 
-* course facts, the module table, the COs, the assessment split and the CCA
-  problem list are quoted **exactly** from the **2025-scheme 1BCS304 syllabus**;
+* course facts, the module table, the COs, the assessment split, the CCA problem
+  list and the five-criterion rubric are quoted **exactly** from the
+  **2025-scheme 1BCS304 syllabus** — linked twice (the VTU copy and the
+  five-page PDF supplied for this build);
 * the older BCS303 numbers appear **only** inside one amber flag box and in the
-  FAQ, as the explanation for why the supplied PDF looks different;
+  FAQ, as the explanation for the June/July 2026 paper behind some practice
+  questions — it is not linked as this course's syllabus;
 * the January 2027 question set is described as independent practice material —
   **not** an official paper and not a prediction.
 
@@ -72,8 +75,11 @@ Confirm with your department which scheme your batch is registered for.
 * **No CO-to-module mapping** is claimed, because the syllabus prints none.
 * **The CCA is not called a lab.** The 2025 syllabus prints ten problems and a
   four-part rubric; the page lists all ten in the syllabus' own order.
-* The textbook PDF supplied is the **8th** edition; the syllabus prescribes the
-  **9th**. The page says so rather than silently mixing them.
+* The second PDF on the page is **not** the prescribed textbook — it is
+  Dr. Lokesh's own *Operating Systems 1BCS304 — Course & Activity Notes* (95 pp:
+  five modules, the ten activities run on Linux with GCC, checkpoint questions,
+  viva bank, report format). The prescribed text is Silberschatz **9e**, and the
+  page says so rather than implying the notes are the textbook.
 
 ---
 
@@ -87,11 +93,13 @@ Confirm with your department which scheme your batch is registered for.
    box, and the five-module syllabus table.
 4. **January 2027** — the 50-question set with its module ranges, and the five
    in-page walkthrough players with an M1–M5 playlist.
-5. **Practical work (CCA)** — the 25-mark activity, its ten problems and the
-   rubric.
+5. **Practical work (CCA)** — the 25-mark activity, its ten problems, 30 h of
+   term work, the 18 h Springboard self-learning component and the syllabus'
+   five-criterion rubric (Superior 5 → Marginal 1).
 6. **Study time planner** — days, hours per day, module selection, day-by-day
    schedule.
-7. **Course outcomes** — CO1–CO6 verbatim, plus the four e-resources.
+7. **Course outcomes** — CO1–CO6 verbatim, the CO→module mapping attributed to
+   the notes, plus the four e-resources.
 8. **Exam guide** — the printed assessment structure, what the syllabus does not
    print, a four-step routine and a final-week plan.
 9. **Teacher**, **FAQ**, **start CTA**, **footer**.
@@ -106,7 +114,7 @@ Everything lives in `os304_data.py`; `build_os304.py` turns it into
 ```bash
 python3 build_os304.py                                     # rebuild
 python3 -m http.server 8211 --bind 0.0.0.0 --directory os-site
-python3 verify_os304.py http://127.0.0.1:8211/index.html   # 251 checks
+python3 verify_os304.py http://127.0.0.1:8211/index.html   # 269 checks
 ```
 
 | You want to… | Change |
@@ -115,6 +123,9 @@ python3 verify_os304.py http://127.0.0.1:8211/index.html   # 251 checks
 | Publish a new module walkthrough | set that module's `walkthrough`, add its tuple to `JAN2027["videos"]`, rebuild |
 | Swap a walkthrough | edit the `JAN2027["videos"]` tuple — player, playlist and YouTube link follow |
 | Replace the practice PDF | `JAN2027["pdf"]` |
+| Replace the syllabus PDF | `SYLLABUS_PDF` |
+| Replace the course notes PDF | `NOTES_PDF` |
+| Change a rubric row | `LAB["rubric"]` (five criteria, 1–5 scale) |
 | Update the question ranges | `JAN2027["ranges"]` |
 | Change a CO | `OUTCOMES` |
 | Change module topics / chapters | that module in `MODULES` |
@@ -125,5 +136,5 @@ python3 verify_os304.py http://127.0.0.1:8211/index.html   # 251 checks
 ## Licence / reuse
 
 Teaching material for students. The videos are the channel's own; the syllabus,
-textbook and practice PDF open from Google Drive; the 2025-scheme document is
-linked at `vtu.ac.in`.
+the course notes and the practice PDF open from Google Drive; the 2025-scheme
+document is also linked at `vtu.ac.in`.
