@@ -7,7 +7,7 @@ split, COs, module topics, the practical activity — is quoted from the officia
 instead of being smoothed over.
 
 What is on it: the **course roadmap** and the **two Module 1 lectures**, January
-2027 exam-preparation walkthroughs for **Modules 1–4**, the **50-question
+2027 exam-preparation walkthroughs for **all five modules**, the **50-question
 practice set with written answers**, the syllabus' five-module table with the
 Silberschatz chapters, the CO table, the **25-mark CCA activity** with all ten
 printed problems, and a study-time planner.
@@ -27,7 +27,7 @@ presented that way.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The entire site — HTML, CSS and JS in one file (~142 KB) |
+| `index.html` | The entire site — HTML, CSS and JS in one file (~143 KB) |
 | `dr_lokesh_professor_new.png` | Profile photo used in the teacher section |
 | `render.yaml` | Render Blueprint for a static deploy |
 | `robots.txt` | Allows all crawlers |
@@ -65,10 +65,10 @@ Confirm with your department which scheme your batch is registered for.
   the 2026 paper was BCS303's, and it is only named as the source of some
   practice questions. No lectures beyond Module 1 L1–L2 exist, and the page says
   so.
-* **No Module 5 walkthrough exists.** One supplied link
-  (`youtu.be/GQhLkpcX0uY`) is served by YouTube as private; the page names it
-  and explains why it is not embedded, and never presents it as a playable
-  video.
+* **All five walkthroughs are live and embedded.** The eighth supplied link
+  (`youtu.be/GQhLkpcX0uY`) went public as *Module 5 | File Systems & Disk
+  Scheduling* and now sits fifth in the playlist — no "coming soon" anywhere in
+  that section.
 * **No CO-to-module mapping** is claimed, because the syllabus prints none.
 * **The CCA is not called a lab.** The 2025 syllabus prints ten problems and a
   four-part rubric; the page lists all ten in the syllabus' own order.
@@ -85,8 +85,8 @@ Confirm with your department which scheme your batch is registered for.
 3. **The series** — a five-module accordion (syllabus topics, chapters,
    walkthrough, lectures, progress), the course-facts panel, the BCS303 flag
    box, and the five-module syllabus table.
-4. **January 2027** — the 50-question set with its module ranges, and the four
-   in-page walkthrough players with an M1–M4 playlist.
+4. **January 2027** — the 50-question set with its module ranges, and the five
+   in-page walkthrough players with an M1–M5 playlist.
 5. **Practical work (CCA)** — the 25-mark activity, its ten problems and the
    rubric.
 6. **Study time planner** — days, hours per day, module selection, day-by-day
@@ -106,13 +106,13 @@ Everything lives in `os304_data.py`; `build_os304.py` turns it into
 ```bash
 python3 build_os304.py                                     # rebuild
 python3 -m http.server 8211 --bind 0.0.0.0 --directory os-site
-python3 verify_os304.py http://127.0.0.1:8211/index.html   # 243 checks
+python3 verify_os304.py http://127.0.0.1:8211/index.html   # 251 checks
 ```
 
 | You want to… | Change |
 | --- | --- |
 | Publish a new lecture | add `{code, topic, title, url}` to that module's `lectures` |
-| Publish the Module 5 walkthrough | set `MODULES[4]["walkthrough"]`, add `"M5"` to `JAN2027["videos"]`, rebuild |
+| Publish a new module walkthrough | set that module's `walkthrough`, add its tuple to `JAN2027["videos"]`, rebuild |
 | Swap a walkthrough | edit the `JAN2027["videos"]` tuple — player, playlist and YouTube link follow |
 | Replace the practice PDF | `JAN2027["pdf"]` |
 | Update the question ranges | `JAN2027["ranges"]` |
