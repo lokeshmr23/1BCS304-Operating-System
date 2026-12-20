@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1BCS304 Operating Systems — VTU 2025 Lectures, Q&A, CCA</title>
+
+<!-- ============================================================
+     SEO / SOCIAL  — EDIT: live URL after the first deploy
+     ============================================================ -->
+<meta name="description" content="Free 1BCS304 Operating Systems page for VTU Semester III, Scheme 2025: lectures, Module 1-4 January 2027 walkthroughs, 50 practice questions with answers, the five-module syllabus and the 25-mark CCA list." />
+<meta name="author" content="Dr. Lokesh M R" />
+<link rel="canonical" href="https://os-1bcs304.onrender.com/" /><!-- EDIT: your live URL -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="1BCS304 Operating Systems — Free VTU Study Page" />
+<meta property="og:description" content="Course roadmap and Module 1 lectures, Jan 2027 walkthroughs for Modules 1-4, 50 practice questions with written answers, the five-module syllabus with Silberschatz chapters and the 25-mark CCA programme list. VTU Semester III, Scheme 2025." />
+<meta property="og:image" content="./dr_lokesh_professor_new.png" />
+<meta property="og:url" content="https://os-1bcs304.onrender.com/" /><!-- EDIT: your live URL -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="1BCS304 Operating Systems — Free VTU Study Page" />
+<meta name="twitter:description" content="Module-wise study page for VTU Semester III (Scheme 2025): OS lectures, Jan 2027 walkthroughs, 50 practice questions with answers, CCA activity list." />
+<meta name="twitter:image" content="./dr_lokesh_professor_new.png" />
+<meta name="theme-color" content="#0b1c2c" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e9089'/%3E%3Cpath d='M9 12h6v10H9zM17 9h6v13h-6z' fill='white'/%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Operating Systems (1BCS304) — VTU Scheme 2025",
+  "description": "Free 1BCS304 Operating Systems page for VTU Semester III, Scheme 2025: lectures, Module 1-4 January 2027 walkthroughs, 50 practice questions with answers, the five-module syllabus and the 25-mark CCA list.",
+  "url": "https://os-1bcs304.onrender.com/",
+  "provider": {
+    "@type": "Person",
+    "name": "Dr. Lokesh M R",
+    "jobTitle": "Academician and researcher",
+    "sameAs": [
+      "https://www.youtube.com/@Dr.LokeshMR",
+      "https://www.linkedin.com/in/lokesh-m-r-b6880b169/",
+      "https://www.instagram.com/lokeshmrmysore/",
+      "https://github.com/lokeshmr23"
+    ]
+  },
+  "courseCode": "1BCS304",
+  "educationalLevel": "VTU Semester III, Scheme 2025",
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "PT42H"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR",
+    "category": "Free"
+  }
+}
+</script>
+<style>
+/* ============================================================
+   1. DESIGN TOKENS  — EDIT: colours here
+   ============================================================ */
+:root{
+  --bg:#f6f9fc;
+  --bg-soft:#e9f1f7;
+  --surface:#ffffff;
+  --surface-2:#fbfdff;
+  --ink:#0c1c2c;
+  --ink-soft:#2f4459;
+  --muted:#5a7089;
+  --line:#dbe6ef;
+  --navy:#0f2c47;
+  --navy-deep:#081826;
+  --teal:#0e9089;
+  --teal-strong:#0a6f6a;
+  --teal-soft:rgba(14,144,137,.12);
+  --red:#c62828;
+  --gold:#b3842f;
+  --shadow-sm:0 1px 2px rgba(12,28,44,.05), 0 4px 12px rgba(12,28,44,.05);
+  --shadow-md:0 2px 4px rgba(12,28,44,.05), 0 14px 32px rgba(12,28,44,.09);
+  --shadow-lg:0 24px 60px rgba(8,24,38,.22);
+  --radius:16px;
+  --radius-lg:22px;
+  --radius-pill:999px;
+  --maxw:1160px;
+  --nav-h:64px;
+  --serif:"Merriweather",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#07131d;
+  --bg-soft:#0b1c29;
+  --surface:#0e2130;
+  --surface-2:#122838;
+  --ink:#eaf2f8;
+  --ink-soft:#c6d6e3;
+  --muted:#96adbf;
+  --line:#1d3446;
+  --navy:#eaf2f8;
+  --navy-deep:#040c14;
+  --teal:#3ec9be;
+  --teal-strong:#63dcd1;
+  --teal-soft:rgba(62,201,190,.14);
+  --red:#ff6b5e;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 6px 16px rgba(0,0,0,.28);
+  --shadow-md:0 2px 6px rgba(0,0,0,.4), 0 16px 36px rgba(0,0,0,.34);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  color:var(--ink-soft);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:0;
+  transition:background-color .35s ease,color .35s ease;
+}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,5.4vw,3.4rem);font-weight:900}
+h2{font-size:clamp(1.45rem,3.6vw,2.15rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0 0 1rem}
+a{color:var(--teal-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+ul,ol{margin:0 0 1rem;padding-left:1.15rem}
+li{margin-bottom:.4rem}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+svg{flex:none}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(16px,4vw,26px)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:#fff;padding:.7rem 1rem;z-index:300;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+[hidden]{display:none !important}
+.ph{color:var(--gold);font-weight:600;background:color-mix(in srgb,var(--gold) 13%, transparent);border-radius:4px;padding:0 .15em;font-style:normal}
+
+/* ============================================================
+   3. HEADER
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .25s ease,background-color .35s ease;
+}
+.site-header.scrolled{box-shadow:var(--shadow-sm)}
+.nav{display:flex;align-items:center;gap:10px;min-height:var(--nav-h)}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--navy-deep),#1d4a68 55%,var(--teal));
+  color:#fff;box-shadow:0 4px 12px rgba(8,24,38,.24);
+}
+.brand-mark svg{width:19px;height:19px}
+.brand-text{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-name{font-family:var(--serif);font-weight:900;font-size:.95rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,320px)}
+.brand-sub{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-list{display:none;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.nav-list li{margin:0}
+.nav-list a{display:block;padding:.45rem .58rem;border-radius:8px;font-size:.83rem;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:all .18s ease}
+.nav-list a:hover{color:var(--teal-strong);background:var(--teal-soft);text-decoration:none}
+.nav-list a.active{color:var(--teal-strong);background:var(--teal-soft);font-weight:700}
+.nav-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);width:38px;height:38px;
+  border-radius:11px;display:grid;place-items:center;cursor:pointer;color:var(--ink-soft);
+  transition:all .18s ease;padding:0;
+}
+.icon-btn:hover{color:var(--teal-strong);border-color:var(--teal);background:var(--teal-soft)}
+.icon-btn svg{width:18px;height:18px}
+html[data-theme="dark"] .sun-icon{display:block}
+html[data-theme="light"] .sun-icon{display:none}
+html[data-theme="dark"] .moon-icon{display:none}
+@media(min-width:1010px){
+  .nav-list{display:flex}
+  .menu-btn{display:none}
+  .mobile-nav{display:none !important}
+}
+/* narrow screens: keep the header to brand + theme + menu only */
+.bn-short{display:none}
+@media(max-width:620px){
+  .brand-sub{display:none}
+  .brand-mark{width:32px;height:32px;border-radius:9px}
+  .brand-name{max-width:52vw;font-size:.92rem}
+  .yt-btn{display:none}
+}
+@media(max-width:400px){
+  .bn-long{display:none}
+  .bn-short{display:inline}
+  .brand-name{max-width:none}
+}
+.mobile-nav{border-top:1px solid var(--line);background:var(--surface)}
+.mobile-nav ul{list-style:none;margin:0;padding:8px 0 14px;display:grid;gap:1px}
+.mobile-nav a{display:block;padding:.6rem .3rem;border-radius:8px;font-size:.93rem;color:var(--ink-soft);font-weight:500}
+.mobile-nav a:hover{background:var(--teal-soft);color:var(--teal-strong);text-decoration:none}
+
+/* ============================================================
+   4. BUTTONS / BADGES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:.72rem 1.1rem;border-radius:12px;border:1px solid transparent;
+  font-family:var(--sans);font-size:.9rem;font-weight:700;line-height:1.2;
+  text-decoration:none;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+.btn-lg{padding:.9rem 1.35rem;font-size:.97rem;border-radius:13px}
+.btn-sm{padding:.5rem .8rem;font-size:.82rem;border-radius:9px}
+.btn-primary{background:linear-gradient(135deg,var(--teal-strong),var(--teal));color:#fff;box-shadow:0 10px 24px rgba(14,144,137,.32)}
+.btn-primary:hover{color:#fff;box-shadow:0 14px 30px rgba(14,144,137,.4)}
+.btn-yt{background:linear-gradient(135deg,#d32f2f,#b71c1c);color:#fff;box-shadow:0 10px 24px rgba(198,40,40,.32)}
+.btn-yt:hover{color:#fff;box-shadow:0 14px 30px rgba(198,40,40,.4)}
+.btn-navy{background:linear-gradient(135deg,var(--navy-deep),#1d4a68);color:#fff;box-shadow:0 10px 24px rgba(8,24,38,.26)}
+.btn-navy:hover{color:#fff}
+html[data-theme="dark"] .btn-navy{background:linear-gradient(135deg,#17364d,#245873);color:#eaf5fb}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-strong)}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 1.1rem;padding:0;list-style:none}
+.badges li{margin:0}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:.32rem .68rem;border-radius:var(--radius-pill);
+  font-size:.75rem;font-weight:700;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.badge svg{width:13px;height:13px;color:var(--teal-strong)}
+.badge.accent{background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 32%, transparent);color:var(--teal-strong)}
+.badge.free{background:linear-gradient(135deg,var(--teal-strong),var(--teal));color:#fff;border-color:transparent}
+/* ============================================================
+   5. HERO (promo)
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;color:#e8f2f9;
+  background:
+    radial-gradient(900px 460px at 82% -8%, rgba(20,175,165,.30), transparent 68%),
+    radial-gradient(700px 420px at 6% 10%, rgba(37,99,140,.34), transparent 70%),
+    linear-gradient(160deg,#081826 0%,#0d2740 52%,#0a3c3c 100%);
+  padding:clamp(26px,4.5vw,50px) 0 clamp(32px,5vw,58px);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 30%, #000, transparent 78%);
+  mask-image:radial-gradient(70% 60% at 50% 30%, #000, transparent 78%);
+}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;gap:clamp(22px,3.4vw,42px);align-items:center}
+@media(min-width:920px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(26px,3.6vw,50px)}
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:1rem;
+  font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:#7fe6dc;background:rgba(20,175,165,.16);
+  border:1px solid rgba(127,230,220,.34);padding:.4rem .8rem;border-radius:var(--radius-pill);
+}
+.hero-eyebrow .live{width:7px;height:7px;border-radius:50%;background:#4fe3d4;box-shadow:0 0 0 3px rgba(79,227,212,.22);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{color:#fff;margin-bottom:.55rem;font-size:clamp(1.75rem,4.4vw,2.85rem);letter-spacing:-.02em;line-height:1.15}
+.hero h1 .hl{
+  background:linear-gradient(105deg,#6ff0e3,#3ec9be 60%,#8fd7ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;
+}
+.hero-sub{
+  font-size:clamp(1rem,2.5vw,1.16rem);color:#c3dae8;max-width:56ch;margin:0 0 .85rem;line-height:1.6;
+}
+.hero-sub strong{color:#fff}
+.hero-facts{display:flex;flex-wrap:wrap;gap:7px 9px;margin:0 0 1.35rem;padding:0;list-style:none}
+.hero-facts li{margin:0}
+.hero-facts span{
+  display:inline-flex;align-items:center;gap:6px;padding:.32rem .7rem;border-radius:var(--radius-pill);
+  font-size:.76rem;font-weight:700;color:#dcecf5;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+}
+.hero-facts svg{width:13px;height:13px;color:#6ff0e3}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#eaf5fb;box-shadow:none}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
+@media(max-width:620px){
+  .hero{padding-top:clamp(18px,4vw,30px)}
+  .hero .btn-row{gap:8px}
+  .hero .btn-lg{padding:.72rem .7rem;font-size:.86rem;border-radius:11px;text-align:center}
+  .hero .btn-row .btn-yt{flex:1 1 100%}
+  .hero .btn-row .btn-primary,.hero .btn-row .btn-ghost{flex:1 1 44%;min-width:0}
+  .hero-eyebrow{margin-bottom:.75rem}
+  .hero-facts{margin-bottom:1.1rem}
+}
+.hero-cta-note{font-size:.78rem;color:#9dbbcd;margin:.85rem 0 0;display:flex;align-items:center;gap:6px}
+.hero-cta-note svg{width:13px;height:13px;color:#6ff0e3}
+
+/* hero player */
+.hero-player{position:relative}
+.player-frame{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  background:#040d14;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 26px 60px rgba(0,0,0,.5), 0 0 0 6px rgba(255,255,255,.045);
+}
+.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-facade{
+  position:absolute;inset:0;width:100%;border:0;padding:1rem;cursor:pointer;color:#fff;
+  display:grid;place-items:center;text-align:center;
+  background:
+    radial-gradient(95% 95% at 50% 42%, rgba(17,48,72,.55), rgba(4,13,20,.95)),
+    repeating-linear-gradient(48deg, rgba(255,255,255,.035) 0 12px, transparent 12px 24px);
+}
+.play-big{
+  width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto .7rem;
+  background:linear-gradient(135deg,#e53935,#b71c1c);
+  box-shadow:0 16px 38px rgba(198,40,40,.5);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.play-big svg{width:30px;height:30px;margin-left:3px}
+.player-facade:hover .play-big{transform:scale(1.09);box-shadow:0 20px 46px rgba(198,40,40,.62)}
+.pf-title{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(.95rem,2.6vw,1.1rem);color:#fff}
+.pf-sub{display:block;font-size:.76rem;color:#a9c4d4;margin-top:.28rem}
+.player-caption{
+  display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+  margin-top:11px;font-size:.78rem;color:#9dbbcd;
+}
+.player-caption strong{color:#e8f2f9}
+.hero-portrait{
+  position:absolute;right:-6px;bottom:-2px;width:96px;height:auto;z-index:2;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.45));
+}
+
+/* quick module chips in hero */
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hero-chips a{
+  display:inline-flex;align-items:center;gap:6px;padding:.34rem .62rem;border-radius:9px;
+  font-size:.75rem;font-weight:700;color:#dcecf5;text-decoration:none;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  transition:all .18s ease;
+}
+.hero-chips a:hover{background:rgba(111,240,227,.18);border-color:rgba(111,240,227,.45);color:#fff;text-decoration:none}
+.hero-chips b{color:#6ff0e3;font-weight:800}
+
+/* ============================================================
+   6. SECTION SHELL
+   ============================================================ */
+section{padding:clamp(40px,5.5vw,70px) 0;scroll-margin-top:calc(var(--nav-h) + 8px)}
+.section-head{max-width:72ch;margin-bottom:clamp(20px,3vw,30px)}
+.section-head .kicker{
+  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal-strong);margin:0 0 .45rem;display:block;
+}
+.section-head h2{margin-bottom:.4rem}
+.section-head p{color:var(--muted);font-size:.95rem;margin:0}
+.panel{
+  min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:clamp(1rem,2.6vw,1.5rem);box-shadow:var(--shadow-sm);
+}
+.grid{display:grid;gap:13px;min-width:0}
+.grid > *{min-width:0}
+.grid-2{grid-template-columns:1fr}
+.grid-3{grid-template-columns:1fr}
+@media(min-width:620px){.grid-2,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* value cards */
+.value-card{
+  display:flex;flex-direction:column;gap:.5rem;height:100%;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.05rem 1.1rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.value-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--teal) 45%, var(--line))}
+.value-card .vc-icon{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--teal-soft),color-mix(in srgb,var(--teal) 18%, transparent));
+  color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 26%, transparent);
+}
+.value-card .vc-icon svg{width:19px;height:19px}
+.value-card h3{margin:0;font-size:.99rem}
+.value-card p{margin:0;font-size:.855rem;color:var(--muted);line-height:1.55}
+
+/* ============================================================
+   7. LECTURE SERIES
+   ============================================================ */
+.course-card{
+  display:grid;gap:1rem;padding:clamp(.9rem,2.4vw,1.35rem);
+  background:linear-gradient(135deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);
+  margin-bottom:16px;
+}
+.course-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+@media(min-width:760px){.course-facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--surface);padding:.62rem .8rem}
+.fact dt{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.12rem}
+.fact dd{margin:0;font-size:.88rem;font-weight:700;color:var(--ink);line-height:1.3}
+
+/* big featured player inside series section */
+.player-lg{max-width:620px;margin-inline:auto;width:100%}
+.player-lg .player-frame{border-color:var(--line);box-shadow:var(--shadow-md)}
+.player-lg .player-facade{background:radial-gradient(95% 95% at 50% 42%, rgba(17,48,72,.62), rgba(4,13,20,.95)),repeating-linear-gradient(48deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px)}
+
+.lecture-toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:.65rem .7rem;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow-sm);margin-bottom:14px;
+}
+.search-wrap{position:relative;flex:1 1 250px;min-width:0}
+.search-wrap svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search-wrap input{padding-left:2.1rem}
+input[type="search"],select,input[type="number"]{
+  font-family:var(--sans);font-size:.88rem;color:var(--ink);width:100%;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+  padding:.5rem .6rem;min-height:40px;
+}
+input[type="search"]:focus,select:focus,input[type="number"]:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
+.search-wrap input[type="search"]{padding-left:2.1rem}
+.overall-progress{flex:1 1 210px;min-width:170px}
+.op-row{display:flex;justify-content:space-between;gap:8px;font-size:.73rem;font-weight:800;color:var(--muted);margin-bottom:.3rem}
+.bar{display:block;height:8px;border-radius:99px;background:var(--bg-soft);overflow:hidden;border:1px solid var(--line)}
+html[data-theme="dark"] .bar{background:#0a1a26}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal-strong),var(--teal));transition:width .45s ease}
+
+.accordion{display:grid;gap:10px}
+.acc-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .2s ease}
+.acc-item[open]{border-color:color-mix(in srgb,var(--teal) 40%, var(--line))}
+.acc-head{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:.85rem .95rem;background:transparent;border:0;cursor:pointer;font-family:var(--sans);color:inherit;
+}
+.acc-head:hover{background:var(--teal-soft)}
+.acc-num{
+  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:.95rem;color:#fff;
+  background:linear-gradient(145deg,var(--navy-deep),#1d4a68);
+}
+.acc-title{flex:1;min-width:0}
+.acc-title strong{display:block;font-family:var(--serif);font-size:.96rem;color:var(--ink);line-height:1.35}
+.acc-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:.32rem;font-size:.74rem;color:var(--muted)}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:.15rem .48rem;border-radius:6px;
+  font-size:.69rem;font-weight:800;letter-spacing:.02em;
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);
+}
+html[data-theme="dark"] .chip{background:#0c1e2b}
+.chip.co{background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 32%, transparent);color:var(--teal-strong)}
+.acc-head .caret{width:18px;height:18px;color:var(--muted);transition:transform .25s ease}
+.acc-item[open] .caret{transform:rotate(180deg)}
+.acc-body{padding:0 .95rem .95rem}
+.acc-progress{display:flex;align-items:center;gap:10px;margin:.1rem 0 .8rem;font-size:.75rem;font-weight:800;color:var(--muted)}
+.acc-progress .bar{flex:1}
+
+.lec-list{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+@media(min-width:760px){.lec-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lec-card{
+  display:flex;flex-direction:column;min-width:0;position:relative;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background-color .18s ease;
+}
+.lec-card:hover{border-color:color-mix(in srgb,var(--teal) 48%, var(--line));box-shadow:var(--shadow-sm);transform:translateY(-2px);background:var(--surface)}
+.lec-card.disabled{opacity:.92}
+.lec-card.disabled:hover{transform:none;box-shadow:none;border-color:var(--line);background:var(--surface-2)}
+.lec-link{display:grid;grid-template-columns:auto 1fr;gap:.65rem;align-items:start;padding:.7rem .78rem .45rem;text-decoration:none;color:inherit}
+.lec-link:hover{text-decoration:none;color:inherit}
+a.lec-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:12px}
+a.lec-link:focus-visible{outline:none}
+.lec-card:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.lec-link.is-disabled{cursor:default}
+.lec-body{min-width:0;display:block}
+.lec-play{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:rgba(198,40,40,.10);color:#c62828;border:1px solid rgba(198,40,40,.22);
+  transition:transform .18s ease,background-color .18s ease;
+}
+.lec-card:hover .lec-play{transform:scale(1.06);background:rgba(198,40,40,.17)}
+html[data-theme="dark"] .lec-play{background:rgba(255,86,72,.14);color:#ff6b5e;border-color:rgba(255,86,72,.28)}
+.lec-play svg{width:17px;height:17px}
+.lec-code{display:block;font-size:.67rem;font-weight:800;letter-spacing:.09em;color:var(--teal-strong);text-transform:uppercase;line-height:1.3}
+.lec-topic{display:block;font-size:.87rem;font-weight:600;color:var(--ink);line-height:1.4;margin:.1rem 0 .42rem}
+.watch-link{
+  display:inline-flex;align-items:center;gap:5px;font-size:.71rem;font-weight:800;
+  color:#c62828;background:rgba(198,40,40,.08);border:1px solid rgba(198,40,40,.22);
+  padding:.22rem .5rem;border-radius:7px;transition:background-color .18s ease;
+}
+html[data-theme="dark"] .watch-link{color:#ff6b5e;background:rgba(255,86,72,.12);border-color:rgba(255,86,72,.26)}
+.lec-card:hover .watch-link{background:rgba(198,40,40,.16)}
+.watch-link svg{width:11px;height:11px}
+.lec-foot{
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  margin-top:auto;padding:.38rem .78rem .55rem;border-top:1px dashed var(--line);
+}
+.watched{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
+.watched input,.mod-check input{
+  appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;margin:0;padding:0;min-height:0;
+  border:1.6px solid var(--muted);border-radius:5px;background:var(--surface);cursor:pointer;position:relative;transition:all .15s ease;
+}
+.watched input:checked,.mod-check input:checked{background:var(--teal);border-color:var(--teal)}
+.watched input:checked::after,.mod-check input:checked::after{
+  content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);
+}
+.lec-card.watched-state .lec-topic{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.badge-soon{
+  display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:.17rem .46rem;border-radius:5px;background:rgba(179,132,47,.16);color:#8a6522;border:1px solid rgba(179,132,47,.3);
+}
+html[data-theme="dark"] .badge-soon{color:#d9b269}
+.note-inline{
+  display:flex;gap:.6rem;align-items:flex-start;margin-top:13px;
+  font-size:.83rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);
+  border-radius:12px;padding:.72rem .88rem;
+}
+.note-inline svg{width:16px;height:16px;color:var(--teal-strong);margin-top:2px}
+.no-results{display:none;padding:1rem;text-align:center;color:var(--muted);font-size:.88rem;border:1px dashed var(--line);border-radius:12px;margin-top:10px}
+.no-results.show{display:block}
+
+/* ============================================================
+   8. PLANNER
+   ============================================================ */
+.planner-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.planner-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}}
+.planner-grid > *,.results,.results > *{min-width:0;max-width:100%}
+.form-grid{display:grid;gap:12px}
+@media(min-width:520px){.form-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.field label{font-size:.71rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mod-checks{display:grid;gap:8px;margin-top:.2rem}
+@media(min-width:520px){.mod-checks{grid-template-columns:1fr 1fr}}
+.mod-check{
+  display:flex;gap:8px;align-items:flex-start;padding:.55rem .62rem;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface-2);
+  font-size:.81rem;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.35;
+}
+.mod-check:hover{border-color:color-mix(in srgb,var(--teal) 45%, var(--line))}
+.mod-check input{margin-top:2px}
+.results{display:grid;gap:12px}
+.kpi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+.kpi{padding:.75rem .85rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.kpi dt{font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.18rem}
+.kpi dd{margin:0;font-family:var(--serif);font-weight:900;font-size:1.28rem;color:var(--ink);line-height:1.1}
+.kpi dd small{font-family:var(--sans);font-weight:700;font-size:.7rem;color:var(--muted)}
+.alert{display:flex;gap:.6rem;align-items:flex-start;padding:.75rem .85rem;border-radius:12px;font-size:.84rem;line-height:1.5}
+.alert svg{width:17px;height:17px;margin-top:2px;flex:none}
+.alert-warn{background:rgba(196,120,20,.10);border:1px solid rgba(196,120,20,.32);color:#8a5a0f}
+html[data-theme="dark"] .alert-warn{background:rgba(240,170,60,.12);border-color:rgba(240,170,60,.3);color:#f0c078}
+.alert-ok{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 34%, transparent);color:var(--teal-strong)}
+.plan-scroll{max-height:330px;overflow:auto;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.plan-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.plan-table th,.plan-table td{padding:.46rem .52rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.plan-table th{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);position:sticky;top:0;z-index:1}
+.plan-table tbody tr:hover{background:var(--teal-soft)}
+.plan-table .d-day{font-weight:800;color:var(--teal-strong);white-space:nowrap}
+.plan-table td:nth-child(2){color:var(--ink)}
+/* per-table column sizing — the module table and schedule table differ */
+@media(min-width:560px){
+  .plan-table.mods th:nth-child(2),.plan-table.mods td:nth-child(2){width:64px;white-space:nowrap}
+  .plan-table.mods th:nth-child(3),.plan-table.mods td:nth-child(3){width:112px;white-space:nowrap}
+  .plan-table.sched th:nth-child(1),.plan-table.sched td:nth-child(1){width:88px;white-space:nowrap}
+  .plan-table.sched th:nth-child(2),.plan-table.sched td:nth-child(2){width:34%}
+}
+.subhead{display:flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.73rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .55rem}
+.subhead svg{width:15px;height:15px;color:var(--teal-strong)}
+.step-list{list-style:none;padding:0;margin:0;display:grid;gap:9px;counter-reset:s}
+@media(min-width:760px){.step-list{grid-template-columns:1fr 1fr}}
+.step-list li{
+  counter-increment:s;position:relative;margin:0;padding:.72rem .8rem .72rem 2.5rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:.855rem;color:var(--ink-soft);
+}
+.step-list li::before{
+  content:counter(s);position:absolute;left:.7rem;top:.7rem;width:23px;height:23px;border-radius:7px;
+  display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-strong);
+  font-family:var(--serif);font-weight:900;font-size:.8rem;border:1px solid color-mix(in srgb,var(--teal) 30%, transparent);
+}
+.step-list strong{color:var(--ink)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist li{display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start;margin:0;padding:.68rem .78rem;background:var(--surface);border:1px solid var(--line);border-radius:11px;font-size:.855rem}
+.checklist .tick{
+  width:21px;height:21px;border-radius:6px;display:grid;place-items:center;flex:none;
+  background:var(--teal-soft);color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 30%, transparent);
+}
+.checklist .tick svg{width:12px;height:12px}
+.tips-grid{display:grid;gap:13px}
+@media(min-width:820px){.tips-grid{grid-template-columns:1fr 1fr}}
+.disclaimer{font-size:.81rem;line-height:1.65;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:.85rem .95rem}
+.disclaimer strong{color:var(--ink)}
+
+/* ============================================================
+   9. INSTRUCTOR / RESOURCES / FAQ / CTA
+   ============================================================ */
+.instructor{display:grid;gap:clamp(16px,3vw,30px);align-items:center}
+@media(min-width:840px){.instructor{grid-template-columns:auto minmax(0,1fr)}}
+.instructor-photo{
+  position:relative;justify-self:center;width:min(220px,52vw);
+  border-radius:22px;padding:10px;
+  background:linear-gradient(160deg,var(--teal-soft),color-mix(in srgb,var(--teal) 22%, transparent));
+  border:1px solid color-mix(in srgb,var(--teal) 26%, transparent);
+}
+.instructor-photo img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 12px 22px rgba(12,28,44,.24))}
+.instructor h3{font-size:1.25rem;margin-bottom:.2rem}
+.instructor .role{font-size:.85rem;font-weight:700;color:var(--teal-strong);margin:0 0 .6rem}
+.instructor p{font-size:.9rem;color:var(--muted);margin-bottom:.8rem}
+.link-row{display:flex;flex-wrap:wrap;gap:7px}
+.link-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:.4rem .72rem;border-radius:9px;
+  font-size:.79rem;font-weight:700;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:all .18s ease;
+}
+.link-pill:hover{border-color:var(--teal);color:var(--teal-strong);transform:translateY(-1px);text-decoration:none}
+.link-pill svg{width:14px;height:14px;color:var(--teal-strong)}
+
+.res-card{
+  display:flex;flex-direction:column;gap:.4rem;height:100%;padding:1rem 1.05rem;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.res-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--teal) 50%, var(--line));text-decoration:none}
+.res-card .rc-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 26%, transparent)}
+.res-card .rc-icon svg{width:19px;height:19px}
+.res-card .rc-name{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:.96rem}
+.res-card .rc-meta{font-size:.81rem;color:var(--muted);line-height:1.45}
+.res-card .rc-go{margin-top:auto;padding-top:.45rem;font-size:.78rem;font-weight:800;color:var(--teal-strong);display:inline-flex;align-items:center;gap:5px}
+.res-card .rc-go svg{width:13px;height:13px;transition:transform .2s ease}
+.res-card:hover .rc-go svg{transform:translate(2px,-2px)}
+
+.faq{display:grid;gap:9px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);overflow:hidden}
+.faq summary{
+  display:flex;align-items:center;gap:10px;padding:.8rem .95rem;cursor:pointer;list-style:none;
+  font-family:var(--serif);font-weight:700;font-size:.92rem;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-family:var(--sans);font-size:1.15rem;font-weight:700;color:var(--teal-strong);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover{background:var(--teal-soft)}
+.faq .faq-body{padding:0 .95rem .85rem;font-size:.87rem;color:var(--muted)}
+
+.cta-band{
+  color:#e8f2f9;border-radius:var(--radius-lg);padding:clamp(1.2rem,3vw,2rem);
+  background:linear-gradient(140deg,#081826,#0d2740 55%,#0a3c3c);
+  border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow-lg);
+  display:grid;gap:1rem;
+}
+@media(min-width:760px){.cta-band{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.cta-band h2{color:#fff;margin-bottom:.35rem}
+.cta-band p{color:#b3cddd;font-size:.9rem;margin:0}
+.cta-band .btn-row{justify-content:flex-start}
+
+/* ============================================================
+   10. SITE FOOTER
+   ============================================================ */
+.site-footer{background:linear-gradient(160deg,var(--navy-deep),#0b2333 60%,#08302f);color:#c3d6e3;padding:clamp(30px,5vw,46px) 0 20px}
+html[data-theme="dark"] .site-footer{background:linear-gradient(160deg,#040c14,#07161f 60%,#052322)}
+.footer-grid{display:grid;gap:20px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.5fr 1fr 1fr}}
+.site-footer h3{color:#fff;font-size:.93rem;margin-bottom:.65rem}
+.site-footer a{color:#a9cbdd;text-decoration:none;font-size:.86rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.38rem}
+.site-footer p{font-size:.86rem;color:#a9cbdd;line-height:1.6}
+.footer-bottom{
+  margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.13);
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;
+  font-size:.79rem;color:#95b2c6;
+}
+.to-top{display:inline-flex;align-items:center;gap:6px;padding:.4rem .72rem;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e6f1f8;font-size:.79rem;font-weight:700}
+.to-top:hover{background:rgba(255,255,255,.16);text-decoration:none}
+
+/* sticky mobile CTA */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:8px;
+  padding:.6rem clamp(12px,4vw,18px) calc(.6rem + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--surface) 94%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(12,28,44,.12);
+}
+.mobile-cta .btn{flex:1;padding:.72rem .6rem;font-size:.85rem}
+@media(min-width:1010px){.mobile-cta{display:none}}
+@media(max-width:1009px){body{padding-bottom:74px}}
+
+@media print{
+  .site-header,.mobile-nav,.mobile-cta,.to-top,.player-facade,.icon-btn{display:none !important}
+  body{background:#fff;color:#000;padding-bottom:0}
+  section{padding:12px 0;break-inside:avoid}
+  .hero{background:#fff;color:#000}
+  .hero h1,.hero h1 .hl{color:#000;-webkit-text-fill-color:#000}
+  .card,.panel,.acc-item,.lec-card{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+
+/* ---- per-module resources (notes / slides / solved papers) ---- */
+.mod-res{display:flex;flex-wrap:wrap;gap:8px;margin:.15rem 0 .9rem}
+.res-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:.4rem .68rem;border-radius:999px;
+  font-size:.75rem;font-weight:800;letter-spacing:.01em;text-decoration:none;
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);
+  transition:transform .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+}
+html[data-theme="dark"] .res-pill{background:#0c1e2b}
+.res-pill svg{width:14px;height:14px;flex:none}
+.res-pill:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--teal) 55%, var(--line));
+  color:var(--teal-strong);box-shadow:var(--shadow-sm);text-decoration:none}
+.res-pill.pyq{background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 32%, transparent);color:var(--teal-strong)}
+
+/* ---- question papers: their own section, module-style cards ---- */
+.paper-group{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:.9rem .95rem;margin-bottom:10px;
+}
+.paper-group-head{display:flex;align-items:center;gap:12px;margin-bottom:.7rem}
+.paper-num{
+  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:.95rem;color:#fff;
+  background:linear-gradient(145deg,var(--navy-deep),#1d4a68);
+}
+.paper-group-title{flex:1;min-width:0}
+.paper-group-title strong{display:block;font-family:var(--serif);font-size:.96rem;color:var(--ink);line-height:1.35}
+.paper-group-title .pg-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:.3rem;font-size:.74rem;color:var(--muted)}
+.paper-list{display:grid;gap:8px}
+@media(min-width:760px){.paper-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.paper-card{
+  display:flex;align-items:center;gap:12px;padding:.7rem .8rem;border-radius:12px;
+  background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 34%, transparent);
+  text-decoration:none;color:var(--teal-strong);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+.paper-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);
+  border-color:color-mix(in srgb,var(--teal) 62%, transparent);text-decoration:none}
+.paper-card .pc-icon{width:18px;height:18px;flex:none}
+.paper-card .pc-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.08rem}
+.paper-card .pc-title{font-size:.84rem;font-weight:800}
+.paper-card .pc-session{font-size:.76rem;font-weight:700;color:var(--ink-soft)}
+.paper-card .pc-go{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.paper-card .pc-go svg{width:12px;height:12px}
+.papers-empty{font-size:.86rem;color:var(--muted)}
+
+/* solved papers inside a module: one per line, stacked vertically */
+.mod-papers{display:grid;gap:8px;margin:0 0 .9rem;max-width:560px}
+.res-paper{
+  display:flex;align-items:center;gap:10px;padding:.62rem .8rem;border-radius:12px;
+  background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 34%, transparent);
+  text-decoration:none;color:var(--teal-strong);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+}
+.res-paper:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);
+  border-color:color-mix(in srgb,var(--teal) 60%, transparent);text-decoration:none}
+.res-paper svg.doc{width:15px;height:15px;flex:none}
+.res-paper .rp-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.res-paper .rp-title{font-size:.8rem;font-weight:800;letter-spacing:.01em}
+.res-paper .rp-session{font-size:.72rem;font-weight:700;color:var(--ink-soft)}
+.res-paper .rp-go{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;
+  white-space:nowrap;color:var(--teal-strong)}
+.res-paper .rp-go svg{width:12px;height:12px}
+
+.lab-go svg{width:12px;height:12px}
+
+/* ============================================================
+   resources: papers, CO table, tools
+   ============================================================ */
+.res-list{display:grid;gap:10px}
+.res-row{
+  display:flex;align-items:center;gap:14px;padding:.85rem .95rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.res-row-num{
+  width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:.95rem;color:#fff;
+  background:linear-gradient(145deg,var(--navy-deep),#1d4a68 60%,var(--teal));
+}
+.res-row-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25rem}
+.res-row-body strong{font-size:.94rem;color:var(--ink);line-height:1.35}
+.res-row-meta{display:flex;flex-wrap:wrap;gap:6px}
+.res-row-go{flex:none;white-space:nowrap}
+.res-row-go svg{width:14px;height:14px}
+@media(max-width:640px){
+  .res-row{flex-wrap:wrap}
+  .res-row-go{width:100%;justify-content:center}
+}
+
+.paper-list.one{grid-template-columns:1fr !important}
+.paper-list.one{max-width:560px}
+.qbank-all{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px;
+  border:1px solid color-mix(in srgb,var(--teal) 34%, transparent);
+  background:linear-gradient(180deg,var(--teal-soft),transparent 70%);
+}
+.qbank-all-copy{flex:1;min-width:240px}
+.qbank-all-copy h3{margin:.5rem 0 .3rem}
+.qbank-all-copy p{margin:0}
+.qbank-all .btn{flex:none}
+
+/* CO table + tools */
+.co-table td{vertical-align:top}
+.co-table .chip.co{white-space:nowrap}
+.tools-row{display:grid;gap:12px;margin-top:14px}
+.tool-card{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:.9rem 1rem;
+}
+.tool-card .tool-body{flex:1;min-width:220px}
+.tool-card strong{color:var(--ink);font-size:.98rem}
+.tool-card p{margin:.2rem 0 0}
+@media(max-width:640px){.tool-card .btn{width:100%;justify-content:center}}
+@media(max-width:640px){.qbank-all .btn{width:100%;justify-content:center}}
+
+/* ============================================================
+   January 2027 SEE block (practice PDF + module walkthroughs)
+   ============================================================ */
+.j27-grid{display:grid;gap:13px}
+@media(min-width:900px){.j27-grid{grid-template-columns:1.02fr 1fr;align-items:start}}
+.j27-grid h3{margin:.55rem 0 .35rem;font-family:var(--serif);font-size:1.18rem;color:var(--ink)}
+.j27-breakdown{display:grid;gap:5px;margin:.7rem 0 1rem;font-size:.83rem}
+.j27-breakdown > div{display:flex;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:1px dashed var(--line)}
+.j27-breakdown > div:last-child{border-bottom:0;padding-bottom:0}
+.j27-breakdown dt{color:var(--muted);margin:0}
+.j27-breakdown dd{margin:0;font-weight:700;color:var(--ink);white-space:nowrap}
+.j27-video .player-lg{max-width:none;margin:10px 0 0}
+.j27-vcap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 0;font-size:.8rem;color:var(--muted)}
+.j27-vcap a{font-weight:700;color:var(--teal-strong);text-decoration:none}
+.j27-vcap a:hover{text-decoration:underline}
+.j27-slots{display:grid;gap:10px;margin-top:14px}
+@media(min-width:700px){.j27-slots{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+.j27-slot{display:flex;flex-direction:column;gap:.2rem;padding:.8rem .9rem;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);text-decoration:none;min-width:0}
+.j27-slot b{font-size:.95rem;color:var(--ink)}
+.j27-slot span{font-size:.79rem;color:var(--muted);line-height:1.35}
+.j27-slot em{margin-top:.35rem;font-style:normal;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-strong)}
+.j27-slot.is-live{transition:transform .15s ease,box-shadow .15s ease}
+.j27-slot.is-live:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.j27-slot.is-soon{background:color-mix(in srgb,var(--muted) 6%,var(--surface))}
+.j27-slot.is-soon em{color:var(--muted)}
+
+/* twelve nav items must stay on one line from the phone breakpoint up to a
+   wide desktop — tighten the link metrics instead of letting labels wrap */
+.nav-list a{white-space:nowrap}
+@media(min-width:1010px){
+  .nav-list a{padding:.45rem .42rem;font-size:.79rem}
+  .nav-list{gap:0}
+}
+
+
+/* ============================================================
+   1BCS304 additions — nothing above this line is course-specific
+   ============================================================ */
+/* a module whose lecture series has not been recorded yet */
+.acc-soon{background:var(--surface-2);border:1px dashed var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.15rem 0 0}
+.acc-soon strong{display:block;font-family:var(--serif);font-size:.98rem;color:var(--ink);margin-bottom:.3rem}
+.acc-soon p{margin:0 0 .85rem;font-size:.88rem;color:var(--muted);line-height:1.55}
+/* lecture toolbar: search + overall progress + expand-all */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar .search{position:relative;display:block;flex:1 1 260px;min-width:0}
+.toolbar .search svg{position:absolute;left:.7rem;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.toolbar .search input{width:100%;padding-left:2.2rem}
+.progress-inline{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
+.progress-inline .bar{flex:1 1 auto;min-width:70px}
+/* the January 2027 question-set card */
+.j27-qset{display:flex;flex-direction:column;align-items:flex-start}
+.j27-qset .j27-breakdown{display:grid;gap:6px;width:100%}
+/* the real YouTube title, under the short topic */
+.lec-yt-title{display:block;font-size:.78rem;color:var(--muted);margin-top:.2rem;line-height:1.45}
+/* a module's syllabus topics */
+.mod-topics{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.15rem 0 .95rem}
+.mod-topics-head{display:flex;align-items:center;gap:8px;margin-bottom:.45rem;flex-wrap:wrap}
+.mod-topics-head b{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-strong)}
+.mod-topics p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.6}
+/* the full course name needs a little more room than a two-word title */
+.brand-name{max-width:min(48vw,420px);font-size:.9rem}
+/* syllabus fact table */
+.fact-table{width:100%;border-collapse:collapse}
+.fact-table th,.fact-table td{text-align:left;padding:.62rem .75rem;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top}
+.fact-table th{color:var(--muted);font-weight:700;width:36%}
+.fact-table tr:last-child th,.fact-table tr:last-child td{border-bottom:0}
+.syl-card{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;margin-top:14px}
+.syl-card p{margin:0;font-size:.88rem;color:var(--muted)}
+.syl-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:520px){.syl-actions{width:100%}.syl-actions .btn{flex:1 1 auto;justify-content:center}}
+.syl-card strong{display:block;font-family:var(--serif);color:var(--ink);font-size:1rem;margin-bottom:.15rem}
+/* the NPTEL card labels are long — pin the grid column so the card can never
+   stretch the page at narrow widths */
+.tools-row{grid-template-columns:minmax(0,1fr)}
+.tool-card .tool-body{min-width:0}
+.tool-card strong,.tool-card p{overflow-wrap:anywhere}
+@media(max-width:460px){
+  .tool-card{flex-direction:column;align-items:stretch;gap:12px}
+  .tool-card .tool-body{min-width:0;flex-basis:auto}
+  .tool-card .btn{white-space:normal;text-align:center;line-height:1.25;font-size:.78rem}
+}
+/* January 2027: five walkthroughs, one shared player surface */
+.j27-stack{position:relative}
+.player-frame[hidden]{display:none!important}
+.j27-playlist{display:grid;gap:6px;margin-top:12px}
+.j27-pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;
+  width:100%;text-align:left;padding:.5rem .7rem;border-radius:12px;cursor:pointer;font:inherit;
+  border:1px solid var(--line);background:var(--surface);transition:border-color .15s,background .15s}
+.j27-pl:hover{border-color:var(--teal)}
+.j27-pl b{font-size:.78rem;font-weight:800;letter-spacing:.04em;color:var(--teal-strong);min-width:1.9rem}
+.j27-pl span{font-size:.83rem;color:var(--ink);line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.j27-pl em{font-style:normal;font-size:.67rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.j27-pl[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 8%,var(--surface))}
+.j27-pl[aria-pressed="true"] em{color:var(--teal-strong)}
+.j27-pl[disabled]{cursor:default;opacity:.6}
+html[data-theme="dark"] .j27-pl{background:var(--surface-2)}
+html[data-theme="dark"] .j27-pl[aria-pressed="true"]{background:color-mix(in srgb,var(--teal) 16%,var(--surface-2))}
+/* the SEE 50-vs-100 discrepancy callout */
+.flag-box{display:flex;gap:12px;align-items:flex-start;background:rgba(196,138,26,.09);
+  border:1px solid rgba(196,138,26,.42);border-radius:14px;padding:.95rem 1.05rem;margin-top:14px}
+.flag-box svg{width:19px;height:19px;flex:0 0 auto;color:#a9741a;margin-top:2px}
+.flag-box p{margin:0;font-size:.87rem;color:var(--ink);line-height:1.62}
+.flag-box strong{color:#8a5c00}
+html[data-theme="dark"] .flag-box{background:rgba(226,168,58,.10);border-color:rgba(226,168,58,.40)}
+html[data-theme="dark"] .flag-box svg,html[data-theme="dark"] .flag-box strong{color:#e6b45a}
+
+/* hero caption sits on the dark hero panel — keep its link legible */
+#hero .player-caption{color:#a9c4d4}
+#hero .player-caption a{color:#6ff0e3;text-decoration:none;font-weight:700}
+#hero .player-caption a:hover{text-decoration:underline}
+
+/* this course publishes no per-question answer videos, so no qa-* styles */
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<!-- ============================================================
+     HEADER — EDIT: brand text / nav labels
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#hero">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 15v2"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><span class="bn-long">1BCS304 · Operating Systems</span><span class="bn-short">1BCS304</span></span>
+          <span class="brand-sub">Free lectures · Jan 2027 Q&amp;A · CCA guide · 2025 scheme</span>
+        </span>
+      </a>
+      <ul class="nav-list" id="navList">
+        <li><a href="#series">Lectures</a></li>
+        <li><a href="#jan2027">Jan 2027</a></li>
+        <li><a href="#cca">Practical</a></li>
+        <li><a href="#outcomes">COs</a></li>
+        <li><a href="#plan">Plan</a></li>
+        <li><a href="#routine">Exam</a></li>
+        <li><a href="#instructor">Teacher</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+        </button>
+        <a class="icon-btn yt-btn" href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube (opens in a new tab)" title="YouTube channel" style="text-decoration:none">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+        </a>
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="#series">Lectures &amp; course facts</a></li>
+        <li><a href="#jan2027">January 2027 — 50 questions with answers</a></li>
+        <li><a href="#cca">Practical — the CCA activity</a></li>
+        <li><a href="#outcomes">Course Outcomes &amp; e-Resources</a></li>
+        <li><a href="#plan">Study Time Planner</a></li>
+        <li><a href="#routine">Exam Preparation Guide</a></li>
+        <li><a href="#instructor">Your teacher</a></li>
+        <li><a href="#faq">Questions students ask</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================================================
+     1. HERO — the player, the promise, the facts
+     ============================================================ -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span>Free series · 1BCS304 · VTU Semester III · 2025 scheme</span>
+        <h1 id="hero-title">Operating <span class="hl">Systems</span></h1>
+        <p class="hero-sub"><strong>1BCS304, Semester&nbsp;III, 2025 scheme</strong> — processes, scheduling, synchronization, deadlocks, memory and files: the course roadmap and <strong>2</strong> Module&nbsp;1 lectures, a January&nbsp;2027 walkthrough for Modules&nbsp;1–4, the <strong>50</strong>-question practice set with written answers, the official five-module syllabus with the Silberschatz chapters, and the <strong>25-mark CCA</strong> activity. Mapped to the syllabus' own <strong>CO1–CO6</strong>.</p>
+
+        <ul class="badges hero-facts">
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 12 6-12"/></svg>5 modules</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>2 lectures live</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8M8 17h5"/></svg>50 practice questions</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>42 theory hours · 03 credits</span></li>
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn btn-yt btn-lg" href="#series">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Start with the roadmap
+          </a>
+          <a class="btn btn-primary btn-lg" href="#jan2027">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>
+            Jan 2027 set
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#plan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M8 3v3M16 3v3M3 10h18"/></svg>
+            Build my study plan
+          </a>
+        </div>
+        <p class="hero-cta-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          No registration, no payment. Lectures are free on YouTube; the practice set, the syllabus and the textbook open straight from Google Drive.
+        </p>
+      </div>
+
+      <div class="hero-player">
+        <div class="player-lg">
+          <div class="player-frame" id="heroPlayer" data-video-id="ABl1SC6l3Dc">
+            <button class="player-facade" id="heroFacade" type="button" aria-label="Play the 1BCS304 course roadmap">
+              <span>
+                <span class="play-big" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="white"><path d="M9 6.5v11l9-5.5z"/></svg>
+                </span>
+                <span class="pf-title">Operating system (1BCS304) — Course Roadmap | VTU 2025 Scheme</span>
+                <span class="pf-sub">1BCS304 · VTU 2025 scheme</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="player-caption"><span>Featured: the course roadmap · 1BCS304</span>
+          <a href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a></p>
+        <div class="hero-chips">
+        <a href="#series" data-open-module="1"><b>M1</b> Introduction, System Structures and OS Services</a>
+        <a href="#series" data-open-module="2"><b>M2</b> Processes, Threads and CPU Scheduling</a>
+        <a href="#series" data-open-module="3"><b>M3</b> Synchronization and Deadlocks</a>
+        <a href="#series" data-open-module="4"><b>M4</b> Memory Management and Virtual Memory</a>
+        <a href="#series" data-open-module="5"><b>M5</b> File Systems, Mass Storage and Protection</a>
+        <a href="#jan2027"><b>NEW</b> Jan 2027 Q&amp;A</a>
+        <a href="#cca"><b>CCA</b> 25-mark activity</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     2. WHY THIS PAGE
+     ============================================================ -->
+<section id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Why students use it</span>
+      <h2 id="why-title">Built around the syllabus, not around a textbook shelf</h2>
+      <p>Every section here maps onto a line of the VTU 1BCS304 syllabus — the same five modules, the same 42 theory hours, the same SEE pattern, plus the CCA activity that carries 25 marks.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="value-card">
+        <span class="vc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6v14H4zM14 6h6v14h-6z"/><path d="M4 6V4h6v2M14 6V4h6v2"/></svg>
+        </span>
+        <h3>Module 1, lecture by lecture</h3>
+        <p>The course roadmap, then “What operating systems do” and the computer-system organization lecture — in the order the syllabus prints them. Modules 2–5 join as they are recorded.</p>
+      </div>
+      <div class="value-card">
+        <span class="vc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8.5l10 5.5 10-5.5z"/><path d="M6 11.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8"/></svg>
+        </span>
+        <h3>A walkthrough for four modules</h3>
+        <p>Modules 1–4 already have a January&nbsp;2027 exam-preparation walkthrough — OS structures, processes and scheduling, synchronization and deadlocks, memory and page replacement. Module&nbsp;5 follows.</p>
+      </div>
+      <div class="value-card">
+        <span class="vc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8M8 17h5"/></svg>
+        </span>
+        <h3>50 questions, written answers</h3>
+        <p>The practice set is module-wise — Q1–Q8, Q44–Q45 and Q48–Q50 in Module&nbsp;1 through Q34–Q43 in Module&nbsp;5 — and every question carries a written answer, tagged with where it comes from.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     THE SERIES — accordion rendered by os304_app.js from MODULES
+     ============================================================ -->
+<section id="series" aria-labelledby="series-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">The series</span>
+      <h2 id="series-title">Lectures, module by module</h2>
+      <p>Each module opens with its syllabus topics, its January&nbsp;2027 walkthrough and its lecture list. Check off what you have watched and the progress bars follow you.</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search" for="lecSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input type="search" id="lecSearch" placeholder="Search a topic — deadlock, paging, scheduling…" aria-label="Search lectures" />
+      </label>
+      <div class="progress-inline">
+        <span class="small" style="font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Your progress</span>
+        <span id="overallText" class="small" style="font-weight:800">0 / 0 watched</span>
+        <span class="bar" id="overallBarWrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Overall progress"><i id="overallBar"></i></span>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" id="expandAll">Expand all modules</button>
+    </div>
+
+    <div id="moduleAccordion" class="acc"></div>
+
+    <div class="note-inline" style="margin-top:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span>Modules&nbsp;2–5 open with their January&nbsp;2027 walkthrough and fill in lecture by lecture as videos are recorded. Watched progress is kept in this browser tab only and resets when you reload.</span>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Course facts, straight from the 1BCS304 syllabus
+      </div>
+      <table class="fact-table">
+        <tbody>
+          <tr><th scope="row">Course</th><td>Operating Systems</td></tr>
+          <tr><th scope="row">Course code</th><td>1BCS304  ·  the syllabus PDF supplied alongside it is the older BCS303 (2022 scheme)</td></tr>
+          <tr><th scope="row">Semester / scheme</th><td>Semester III · Scheme 2025</td></tr>
+          <tr><th scope="row">Course type</th><td>PCC — professional core course (theory)</td></tr>
+          <tr><th scope="row">Credits</th><td>03</td></tr>
+          <tr><th scope="row">Teaching hours (L:T:P)</th><td>3:0:0</td></tr>
+          <tr><th scope="row">Total pedagogy</th><td>42 theory hours in the semester (L:T:P:SL:TW&amp;amp;SL:TH = 42:0:0:48:90)</td></tr>
+          <tr><th scope="row">Per-module hours</th><td>9 + 8 + 9 + 8 + 8 = 42 theory hours across the five modules</td></tr>
+          <tr><th scope="row">CIE</th><td>50 marks — 25 internal assessment tests + 25 CCA</td></tr>
+          <tr><th scope="row">SEE</th><td>50 marks · 3 hours · theory</td></tr>
+          <tr><th scope="row">Total marks</th><td>100 marks</td></tr>
+          <tr><th scope="row">Textbook</th><td>Abraham Silberschatz, Peter Baer Galvin, Greg Gagne — Operating System Principles, 9th Edition, Wiley-India, 2015</td></tr>
+          <tr><th scope="row">Reference books</th><td>Ann McHoes &amp;amp; Ida M. Flynn — Understanding Operating Systems, 7th Edition, Cengage Learning · D. M. Dhamdhere — Operating Systems: A Concept-Based Approach, 3rd Edition, McGraw-Hill, 2013 · William Stallings — Operating Systems: Internals and Design Principles, 7th Edition, Pearson</td></tr>
+        </tbody>
+      </table>
+
+      <div class="syl-card">
+        <div>
+          <strong>The official syllabus — 1BCS304, 2025 scheme</strong>
+          <p>Five modules, the prescribed Silberschatz chapters, CO1–CO6, the assessment structure and the CCA activity list. The PDF supplied alongside it is the older <strong>BCS303</strong> print; the note below explains the difference.</p>
+        </div>
+        <span class="syl-actions">
+          <a class="btn btn-primary btn-sm" href="https://vtu.ac.in/pdf/2025syll3to8/34cscommsyll.pdf" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>
+            Official 2025 syllabus
+          </a>
+          <a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/16RgASSLS3svcIaaOZp4LEmkwx4zpVvSq/view" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v5h5"/><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2Z"/></svg>
+            BCS303 syllabus (PDF)
+          </a>
+          <a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/15TDhohQO3wHU2UeLxHwSu1N5oUURhKK5/view" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/></svg>
+            Textbook — Silberschatz 8e (PDF)
+          </a>
+        </span>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        The syllabus' five modules, as the 2025 document prints them
+      </div>
+      <div class="plan-scroll" style="max-height:none">
+        <table class="plan-table">
+          <thead><tr><th scope="col">Module</th><th scope="col">Topics and textbook chapters</th></tr></thead>
+          <tbody>
+            <tr><td class="d-day">1</td><td>Introduction to operating systems, System structures: What operating systems do; Computer System organization; Computer System architecture; Operating System structure; Operating System operations; Process management; Memory management; Storage management. Operating System Services: User – Operating System interface; System calls; Types of system calls; System programs; Operating system design and implementation; Operating System structure.<br><span class="small" style="color:var(--muted)">Textbook 1: Chapter 1 (1.1–1.8), Chapter 2 (2.2–2.7) · 09 hours</span></td></tr>
+            <tr><td class="d-day">2</td><td>Process Management: Process concept; Process scheduling; Operations on processes; Inter-process communication. Multi-threaded Programming: Overview; Multithreading models; Thread Libraries; Threading issues. Process Scheduling: Basic concepts; Scheduling Criteria; Scheduling Algorithms; Thread scheduling; Multiple-processor scheduling.<br><span class="small" style="color:var(--muted)">Textbook 1: Chapter 3 (3.1–3.4), Chapter 4 (4.1, 4.3, 4.4, 4.6), Chapter 5 (5.1–5.5) · 08 hours</span></td></tr>
+            <tr><td class="d-day">3</td><td>Process Synchronization: Background; The critical section problem; Peterson&#x27;s solution; Synchronization hardware; Semaphores; Classical problems of synchronization. Deadlocks: System model; Deadlock characterization; Methods for handling deadlocks; Deadlock prevention; Deadlock avoidance; Deadlock detection and recovery from deadlock.<br><span class="small" style="color:var(--muted)">Textbook 1: Chapter 6 (6.1–6.4, 6.6, 6.7), Chapter 7 (7.1–7.7) · 09 hours</span></td></tr>
+            <tr><td class="d-day">4</td><td>Memory Management: Memory management strategies: Background; Swapping; Contiguous memory allocation; Paging; Structure of page table; Segmentation. Virtual Memory Management: Background; Demand paging; Copy-on-write; Page replacement; Allocation of frames; Thrashing.<br><span class="small" style="color:var(--muted)">Textbook 1: Chapter 8 (8.1–8.6), Chapter 9 (9.1–9.6) · 08 hours</span></td></tr>
+            <tr><td class="d-day">5</td><td>File System: File concept; Access methods; Directory and Disk structure; File system mounting; File sharing. Implementing File system: File system structure; File system implementation; Directory implementation; Allocation methods; Free space management. Mass Storage Structure: Mass storage structures; Disk structure; Disk attachment; Disk scheduling; Disk management.<br><span class="small" style="color:var(--muted)">Textbook 1: Chapter 10 (10.1–10.5), Chapter 11 (11.1–11.5), Chapter 12 (12.1–12.5) · 08 hours</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="flag-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>
+      <p><strong>One course, two documents — read this once.</strong> This page is <strong>1BCS304, VTU 2025 scheme</strong>: 3 credits, 3:0:0, 42 theory hours, CIE 50 / SEE 50 — exactly what the official 2025 syllabus and the videos say. The syllabus PDF supplied with the videos is the older <strong>BCS303 (2022 scheme)</strong> print: IPCC with a separate practical component, 4 credits and 40 + 20 hours. The topics are nearly identical, so the module table above quotes the 2025 document and the differences are listed on the page rather than smoothed over. Confirm your scheme with your department.</p>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     7. JANUARY 2027 — the 50-question practice set + walkthroughs
+     ============================================================ -->
+<section id="jan2027" aria-labelledby="j27-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">New · January 2027 SEE</span>
+      <h2 id="j27-title">Most expected questions, with answers</h2>
+      <p>A module-wise practice set written for the January&nbsp;2027 SEE — <strong>50 questions with written answers</strong> across all five modules — plus exam-preparation video walkthroughs for Modules&nbsp;1–4. It is independent practice material: not an official paper, not a prediction.</p>
+    </div>
+
+    <div class="j27-grid">
+      <div class="panel">
+        <div class="j27-qset">
+          <span class="chip co">Q1–Q50 · CO1–CO6</span>
+          <h3 style="margin:.5rem 0 .35rem">Most Expected Questions with Answers</h3>
+          <p class="small muted" style="margin-bottom:.9rem">One PDF, split by module, with a written answer under every question. Each answer is tagged where it comes from — the June/July 2026 BCS303 paper or the 2025 syllabus — so you know which is supplementary practice.</p>
+          <div class="j27-breakdown">
+            <div><span>Module 1</span><b>Q1–Q8 · Q44–Q45 · Q48–Q50</b></div>
+            <div><span>Module 2</span><b>Q9–Q16</b></div>
+            <div><span>Module 3</span><b>Q17–Q25 · Q46–Q47</b></div>
+            <div><span>Module 4</span><b>Q26–Q33</b></div>
+            <div><span>Module 5</span><b>Q34–Q43</b></div>
+          </div>
+          <a class="btn btn-primary" style="margin-top:1rem" href="https://drive.google.com/file/d/16lnmhX-Q6qP5Nc5kCwf-KXzNJNngLq1f/view" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v5h5"/><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2Z"/></svg>
+            Open the question set (PDF)
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="chip co">Video walkthroughs · Modules 1–4</span>
+        <h3 style="margin:.5rem 0 .35rem">January 2027 exam preparation</h3>
+        <div class="j27-stack">
+          <div class="player-frame" id="janPlayerM1" data-video-id="QUq52VSZS10" data-mod="M1"><button class="player-facade" type="button" aria-label="Play the Module 1 January 2027 walkthrough"><span><span class="play-big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="white"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="pf-title">Module 1 &middot; Jan 2027 exam walkthrough</span><span class="pf-sub">1BCS304 Operating Systems Module 1 | 2025 Scheme | Jan 2027 Exam Preparation | VTU</span><span class="pf-sub">Click to play · loads only when you need it</span></span></button></div>
+          <div class="player-frame" id="janPlayerM2" data-video-id="rdGSRBKAapg" data-mod="M2" hidden><button class="player-facade" type="button" aria-label="Play the Module 2 January 2027 walkthrough"><span><span class="play-big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="white"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="pf-title">Module 2 &middot; Jan 2027 exam walkthrough</span><span class="pf-sub">1BCS304 Operating Systems Module 2 | Processes, Threads &amp; CPU Scheduling | VTU 2025 Scheme</span><span class="pf-sub">Click to play · loads only when you need it</span></span></button></div>
+          <div class="player-frame" id="janPlayerM3" data-video-id="5ZfJm_YEq2c" data-mod="M3" hidden><button class="player-facade" type="button" aria-label="Play the Module 3 January 2027 walkthrough"><span><span class="play-big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="white"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="pf-title">Module 3 &middot; Jan 2027 exam walkthrough</span><span class="pf-sub">1BCS304 Operating Systems Module 3 | Synchronization, Deadlocks &amp; Banker’s Algorithm | VTU 2025</span><span class="pf-sub">Click to play · loads only when you need it</span></span></button></div>
+          <div class="player-frame" id="janPlayerM4" data-video-id="DdYVpbaGyJE" data-mod="M4" hidden><button class="player-facade" type="button" aria-label="Play the Module 4 January 2027 walkthrough"><span><span class="play-big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="white"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="pf-title">Module 4 &middot; Jan 2027 exam walkthrough</span><span class="pf-sub">1BCS304 Operating Systems Module 4 | Memory Management &amp; Page Replacement | VTU 2025 Scheme</span><span class="pf-sub">Click to play · loads only when you need it</span></span></button></div>
+        </div>
+        <p class="player-caption"><span id="j27Caption">1BCS304 Operating Systems Module 1 | 2025 Scheme | Jan 2027 Exam Preparation | VTU</span>
+          <a id="j27Yt" href="https://youtu.be/QUq52VSZS10" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a></p>
+        <div class="j27-playlist" id="j27Playlist">
+          <button class="j27-pl" type="button" data-mod="M1" data-title="1BCS304 Operating Systems Module 1 | 2025 Scheme | Jan 2027 Exam Preparation | VTU" data-video-id="QUq52VSZS10" aria-pressed="true"><b>M1</b><span>Introduction, System Structures and OS Services</span><em>NOW PLAYING</em></button>
+          <button class="j27-pl" type="button" data-mod="M2" data-title="1BCS304 Operating Systems Module 2 | Processes, Threads &amp; CPU Scheduling | VTU 2025 Scheme" data-video-id="rdGSRBKAapg" aria-pressed="false"><b>M2</b><span>Processes, Threads and CPU Scheduling</span><em>PLAY</em></button>
+          <button class="j27-pl" type="button" data-mod="M3" data-title="1BCS304 Operating Systems Module 3 | Synchronization, Deadlocks &amp; Banker’s Algorithm | VTU 2025" data-video-id="5ZfJm_YEq2c" aria-pressed="false"><b>M3</b><span>Synchronization and Deadlocks</span><em>PLAY</em></button>
+          <button class="j27-pl" type="button" data-mod="M4" data-title="1BCS304 Operating Systems Module 4 | Memory Management &amp; Page Replacement | VTU 2025 Scheme" data-video-id="DdYVpbaGyJE" aria-pressed="false"><b>M4</b><span>Memory Management and Virtual Memory</span><em>PLAY</em></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-inline" style="margin-top:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span><strong>Modules 1, 2, 3 and 4 are live.</strong> Attempt each question with the book closed before reading its answer. Module&nbsp;5 has no walkthrough yet, and the eighth link supplied (<code>youtu.be/GQhLkpcX0uY</code>) is private on YouTube, so it is not embedded anywhere on this page.</span>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     CCA — the 25-mark learning activity printed in the 2025 syllabus
+     ============================================================ -->
+<section id="cca" aria-labelledby="cca-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Practical work</span>
+      <h2 id="cca-title">Implementation of Operating System Concepts using C Programming</h2>
+      <p>The 2025 syllabus carries its practical work as a 25-mark Continuous Comprehensive Assessment — C programs for the OS concepts, submitted as a report. Ten problems, printed in the syllabus, are listed below.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <table class="fact-table">
+        <tbody>
+          <tr><th scope="row">Where it sits</th><td>Course code CCA · the CCA half of the CIE</td></tr>
+          <tr><th scope="row">Marks</th><td>25 marks of the 50-mark CIE (the other 25 are the internal assessment tests)</td></tr>
+          <tr><th scope="row">Report</th><td>reported to the course instructor as a written report</td></tr>
+          <tr><th scope="row">Language</th><td>C, on Linux / any POSIX system</td></tr>
+          <tr><th scope="row">Older document</th><td>Under BCS303 this was a full IPCC practical (0:0:2, 20 hours). The 2025 scheme makes it a learning activity instead — same problem list.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4"/></svg>
+        The ten problems printed in the syllabus
+      </div>
+      <ol class="step-list">
+        <li><strong>Process system calls</strong> — Implement fork(), exec(), wait(), create and terminate a process in C.</li>
+        <li><strong>CPU scheduling</strong> — Simulate FCFS, SJF, round robin and priority; report turnaround and waiting time.</li>
+        <li><strong>Producer–consumer</strong> — Simulate the producer–consumer problem with semaphores.</li>
+        <li><strong>Reader–writer IPC</strong> — Demonstrate interprocess communication with mkfifo, open, read, write and close.</li>
+        <li><strong>Banker&#x27;s algorithm</strong> — Simulate Banker&#x27;s algorithm for deadlock avoidance.</li>
+        <li><strong>Contiguous allocation</strong> — Simulate worst-fit, best-fit and first-fit memory allocation.</li>
+        <li><strong>Page replacement</strong> — Simulate FIFO and LRU page replacement.</li>
+        <li><strong>File organization</strong> — Simulate single-level and two-level directory structures.</li>
+        <li><strong>Linked file allocation</strong> — Simulate linked file allocation strategies.</li>
+        <li><strong>Disk scheduling</strong> — Simulate the SCAN disk-scheduling algorithm.</li>
+      </ol>
+      <div class="note-inline" style="margin-top:14px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <span>All ten are quoted from the syllabus, in its order. The CCA is graded on a rubric the syllabus prints — understanding of the concept, algorithm design, the C program itself and the correctness of the output — so write the report around those four.</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     4. STUDY TIME PLANNER — data lives in PLANNER in the script
+     ============================================================ -->
+<section id="plan" aria-labelledby="plan-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Plan it</span>
+      <h2 id="plan-title">Study Time Planner</h2>
+      <p>Tell it how many days you have and how long you can study each day. It budgets watching, notes and practice for the modules you pick.</p>
+    </div>
+
+    <div class="planner-grid" style="margin-bottom:18px">
+      <div class="panel">
+        <form id="plannerForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="daysLeft">Days left until exam</label>
+              <input type="number" id="daysLeft" min="1" max="365" value="14" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="hoursPerDay">Study hours per day</label>
+              <input type="number" id="hoursPerDay" min="0.5" max="16" step="0.5" value="3" inputmode="decimal" />
+            </div>
+          </div>
+          <fieldset style="border:0;padding:0;margin:1rem 0 0">
+            <legend class="small" style="font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:.5rem">Modules to include</legend>
+            <div class="mod-checks" id="planModules"></div>
+          </fieldset>
+          <div class="btn-row" style="margin-top:1rem">
+            <button class="btn btn-primary btn-sm" type="submit">Build my plan</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="planReset">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <h3 style="margin-bottom:.3rem">Your plan</h3>
+        <p class="small muted" style="margin-bottom:1rem" id="planSummary">Choose your options and select “Build my plan”.</p>
+        <div class="results" id="planResults" hidden>
+          <dl class="kpi-row">
+            <div class="kpi"><dt>Hours available</dt><dd id="kpiAvailable">—</dd></div>
+            <div class="kpi"><dt>Recommended</dt><dd id="kpiRecommended">—</dd></div>
+            <div class="kpi"><dt>Per day</dt><dd id="kpiPerDay">—</dd></div>
+            <div class="kpi"><dt>Days of work</dt><dd id="kpiDays">—</dd></div>
+          </dl>
+          <div id="planAlert"></div>
+          <div>
+            <div class="subhead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6v14H4zM14 6h6v14h-6z"/><path d="M4 6V4h6v2M14 6V4h6v2"/></svg>
+              Recommended hours per module
+            </div>
+            <div class="plan-scroll">
+              <table class="plan-table mods">
+                <thead><tr><th scope="col">Module</th><th scope="col">Base</th><th scope="col">Recommended</th></tr></thead>
+                <tbody id="planModuleTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="subhead">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+              Day-by-day schedule
+            </div>
+            <div class="plan-scroll">
+              <table class="plan-table sched">
+                <thead><tr><th scope="col">Day</th><th scope="col">Focus</th><th scope="col">Step</th></tr></thead>
+                <tbody id="planSchedule"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     COURSE OUTCOMES + e-RESOURCES — data lives in OUTCOMES and COURSE["tools"]
+     ============================================================ -->
+<section id="outcomes" aria-labelledby="outcomes-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Course outcomes</span>
+      <h2 id="outcomes-title">What you should be able to do by the end</h2>
+      <p>The six outcomes exactly as the syllabus words them. The syllabus prints the COs but gives no CO-to-module mapping, so none is claimed here.</p>
+    </div>
+    <div class="panel" style="padding:0;overflow:hidden">
+      <div class="plan-scroll" style="max-height:none">
+        <table class="plan-table co-table">
+          <thead><tr><th scope="col">CO</th><th scope="col">Outcome</th></tr></thead>
+          <tbody id="coTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note-inline" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span>The syllabus prints no Bloom levels and no CO-to-module table. The CO1–CO6 labels above are the syllabus' own numbering, kept in printed order; no CO-to-module mapping is claimed.</span>
+    </div>
+
+    <div class="section-head" style="margin-top:clamp(28px,4vw,44px)">
+      <span class="kicker">e-Resources</span>
+      <h2 id="eres-title">The four e-resources printed in the syllabus</h2>
+      <p>Quoted as the syllabus lists them — two introductory videos, a synchronization lecture series and the Infosys Springboard Unix course.</p>
+    </div>
+    <div class="tools-row" id="toolsRow"></div>
+  </div>
+</section>
+<!-- ============================================================
+     5. EXAM GUIDE / ROUTINE — quoted from the 1BCS304 syllabus
+     ============================================================ -->
+<section id="routine" aria-labelledby="routine-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Exam prep</span>
+      <h2 id="routine-title">How to actually prepare for the exam</h2>
+      <p>One routine that works module by module — the planner already budgets 1× watching, 1× notes and 1× practice for you.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        Assessment — quoted from the 2025-scheme syllabus
+      </div>
+      <div class="plan-scroll" style="max-height:none">
+        <table class="plan-table">
+          <thead><tr><th scope="col">Item</th><th scope="col">Pattern</th></tr></thead>
+          <tbody>
+            <tr><td class="d-day">Duration</td><td>3 hours — printed in the 2025 syllabus</td></tr>
+            <tr><td class="d-day">Marks printed</td><td>SEE 50; the combined CIE + SEE total is 100</td></tr>
+            <tr><td class="d-day">CIE — 1BCS304</td><td>50 marks: 25 internal assessment tests + 25 CCA (the C program activity)</td></tr>
+            <tr><td class="d-day">CIE minimum</td><td>40% — 20 / 50</td></tr>
+            <tr><td class="d-day">SEE minimum</td><td>35% — 18 / 50</td></tr>
+            <tr><td class="d-day">Overall requirement</td><td>40 / 100 on CIE + SEE together</td></tr>
+            <tr><td class="d-day">Question-paper pattern</td><td>not printed in the 2025 syllabus — see the note below</td></tr>
+            <tr><td class="d-day">Older paper (BCS303, June/July 2026)</td><td>10 questions of 20 marks, 2 per module, answer 5 — one full question per module</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flag-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <p><strong>What the syllabus does and does not print.</strong> The 2025-scheme document prints the credits, the hours, the CIE/SEE split and the passing minimums — those are quoted above. It does <em>not</em> print a question-paper pattern. The one paper supplied with this material is the older <strong>BCS303 June/July 2026</strong> paper, which had ten questions of twenty marks, two per module, with five to be answered. Treat that as observed practice, not as a promise about your 1BCS304 paper.</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        The 4-step routine
+      </div>
+      <ol class="step-list">
+        <li><strong>Watch one module at a time.</strong> Start with the course roadmap, then the two Module&nbsp;1 lectures; for the rest, let the January&nbsp;2027 walkthrough do the first pass and read the module's topics afterwards.</li>
+        <li><strong>Write the algorithms, not just the definitions.</strong> FCFS/SJF/RR/priority with a Gantt chart, Banker's safety algorithm, the producer–consumer semaphore code, FIFO and LRU page replacement, and the SCAN disk head movement. The paper asks you to <em>apply</em>, not only to describe.</li>
+        <li><strong>Answer before you read.</strong> Work through the <a href="#jan2027">50-question set</a> with the answer covered — each answer is tagged with where the question came from, so you know which are core and which are supplementary.</li>
+        <li><strong>Revise where the marks cluster.</strong> Scheduling and synchronization, deadlock handling, paging and page replacement, file allocation and disk scheduling — one full answer per module, closed book.</li>
+      </ol>
+    </div>
+
+    <div class="tips-grid" style="margin-bottom:14px">
+      <div class="panel">
+        <div class="subhead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3Z"/></svg>
+          How to use these materials
+        </div>
+        <ul class="small" style="padding-left:1.1rem;margin-bottom:0">
+          <li>Open the module in <a href="#series">the lecture list</a> — its topics are printed there, and the syllabus table above carries the Silberschatz chapters.</li>
+          <li>Keep the <a href="https://vtu.ac.in/pdf/2025syll3to8/34cscommsyll.pdf" target="_blank" rel="noopener noreferrer">official 2025 syllabus</a> beside you; module wording is what the paper is set from. The <a href="https://drive.google.com/file/d/15TDhohQO3wHU2UeLxHwSu1N5oUURhKK5/view" target="_blank" rel="noopener noreferrer">textbook PDF</a> supplied is the 8th edition — the syllabus prescribes the 9th, so chapter numbers line up but page numbers will not.</li>
+          <li>Trace by hand once: a Gantt chart, a Banker's safety table and a page-replacement frame table are the three that cost most students marks under time pressure.</li>
+          <li>The practical work is a <a href="#cca">25-mark CCA activity</a>, not a separate exam — start the reports early, one program per week.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="subhead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>
+          Marks people leave on the table
+        </div>
+        <ul class="checklist small">
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Scheduling answered with only the average — the Gantt chart, the waiting time per process and the turnaround time per process each carry marks.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Banker's algorithm solved without showing the need matrix and the safety sequence step by step.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Paging explained without the address translation worked through, or page replacement without counting page faults.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Deadlock prevention/avoidance/detection described in one paragraph each, with no example — the four necessary conditions are the easy marks.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        Final-week revision plan
+      </div>
+      <div class="plan-scroll" style="max-height:none">
+        <table class="plan-table">
+          <thead><tr><th scope="col">When</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><td class="d-day">7–5 days out</td><td>One module per day: the walkthrough at 1.5×, then your one-page summary. Write one full answer from each module, closed book.</td></tr>
+            <tr><td class="d-day">4–3 days out</td><td>Work the numerical questions cold — scheduling, Banker's, page replacement, disk scheduling — then read the worked answers.</td></tr>
+            <tr><td class="d-day">2 days out</td><td>Only the modules that scored lowest. Redraw the four deadlock conditions, the Banker's table and the FIFO/LRU traces from memory.</td></tr>
+            <tr><td class="d-day">1 day out</td><td>Summaries only. No new topics. Re-read the CIE/SEE minimums and the module hour split so you plan your five answers before you turn the paper over.</td></tr>
+            <tr><td class="d-day">Exam day</td><td>Skim your summaries, pick your questions early, and start with the module you know best — usually Module&nbsp;2 or Module&nbsp;3.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Disclaimer:</strong> These materials are for educational use and follow the official VTU 1BCS304 syllabus (2025 scheme). The credits, hours, assessment split and minimums above are quoted from it — always confirm against the current official VTU circulars and your instructor's guidance. The January 2027 question set is independent practice material, not an official paper, and the videos are the channel's own teaching.
+    </p>
+  </div>
+</section>
+<!-- ============================================================
+     6. INSTRUCTOR — deliberately short, lean profile
+     EDIT: role / institution placeholders
+     ============================================================ -->
+<section id="instructor" aria-labelledby="instructor-title">
+  <div class="wrap">
+    <div class="panel">
+      <div class="instructor">
+        <div class="instructor-photo">
+          <!-- PROFILE PHOTO: keep "dr_lokesh_professor_new.png" in the same folder as this file -->
+          <img src="./dr_lokesh_professor_new.png" alt="Dr. Lokesh M R" width="374" height="481" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <span class="kicker" style="font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-strong);display:block;margin-bottom:.35rem">Your teacher</span>
+          <h3 id="instructor-title" style="font-family:var(--serif);font-size:1.35rem;color:var(--ink);margin-bottom:.15rem">Dr. Lokesh M R</h3>
+          <p class="role">Teaching Operating Systems · <span class="ph">[Add institution]</span></p>
+          <p>Academician and researcher. This page exists so that no VTU student has to skip a module because the class moved too fast — the 1BCS304 syllabus is worked through module by module, with the practice set and the CCA problem list beside it, for free.</p>
+          <div class="link-row">
+            <a class="link-pill" href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+              YouTube
+            </a>
+            <a class="link-pill" href="https://www.linkedin.com/in/lokesh-m-r-b6880b169/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="link-pill" href="https://github.com/lokeshmr23" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     8. FAQ
+     ============================================================ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2 id="faq-title">Questions students actually ask</h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>Is this really free?</summary>
+        <div class="faq-body">Yes. The lectures are public YouTube videos, and the practice set, the syllabus and the textbook open straight from Google Drive. No registration, no payment, nothing to unlock.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Does this follow the VTU syllabus?</summary>
+        <div class="faq-body">Yes — the course facts, the module table, the COs, the assessment structure and the CCA programme list are quoted from the official 1BCS304 2025-scheme syllabus, and the page is labelled 1BCS304, Scheme 2025, the same label the videos and the practice set use.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Why does the syllabus PDF say BCS303?</summary>
+        <div class="faq-body">Because the document supplied alongside the videos is the older 2022-scheme paper (BCS303: IPCC with a separate practical, 4 credits, 40 + 20 hours). The course itself is 1BCS304 under the 2025 scheme — 3 credits, 3:0:0, 42 theory hours, and the practical work carried as a 25-mark CCA instead. Both are on the page, and the differences are flagged in one box.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Why are there only two lectures?</summary>
+        <div class="faq-body">Modules 1–2 are being recorded now — the roadmap and two Module 1 lectures are live. Modules 1–4 already have their January 2027 walkthrough, and the lecture list fills in as videos are published.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Where is the Module 5 walkthrough?</summary>
+        <div class="faq-body">Not recorded yet. One extra link was supplied (youtu.be/GQhLkpcX0uY) but YouTube serves it as private, so it is not embedded — it is not presented as a playable Module 5 video. When it goes public it can be added in one line of <code>os304_data.py</code>.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Is the January 2027 question set an official paper?</summary>
+        <div class="faq-body">No — it is not an official paper. It is independent practice material: 50 questions with written answers, module-wise, each tagged with whether it came from the June/July 2026 BCS303 paper or from the 2025 syllabus. It does not predict the paper — prepare the whole syllabus.</div>
+      </details>
+      <details class="faq-item">
+        <summary>What is the SEE and CIE pattern?</summary>
+        <div class="faq-body">Per the 2025-scheme syllabus: CIE 50 marks (25 internal assessment tests + 25 CCA) and SEE 50 marks over three hours. Minimums are 40% (20/50) in the CIE, 35% (18/50) in the SEE, and 40/100 over both together. The syllabus does not print a question-paper pattern; the older BCS303 paper had ten questions of twenty marks, two per module, answer five. Always confirm with the current official VTU circulars.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a lab, and does this page cover it?</summary>
+        <div class="faq-body">There is no separate laboratory exam under 1BCS304. The syllabus carries a 25-mark CCA activity — “Implementation of Operating System Concepts using C Programming” — with ten problems, and the <a href="#cca">Practical section</a> lists all ten exactly as printed.</div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- ============================================================
+     9. FINAL CTA
+     ============================================================ -->
+<section id="start" aria-labelledby="start-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 id="start-title">Module 1, Lecture 1 is waiting</h2>
+        <p>The course roadmap and two Module&nbsp;1 lectures, four module walkthroughs, 50 practice questions with written answers and the 25-mark CCA list — all in one place, all free.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-yt btn-lg" href="#series">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Watch Module 1
+        </a>
+        <a class="btn btn-ghost btn-lg" href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">Subscribe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- ============================================================
+
+     FOOTER — EDIT: "Last updated" date + institution
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>1BCS304 · Operating Systems</h3>
+        <p>Free module-wise study page for VTU Semester III, Scheme 2025. Taught by Dr.&nbsp;Lokesh&nbsp;M&nbsp;R — academician and researcher, <span class="ph">[Add institution]</span>.</p>
+      </div>
+      <div>
+        <h3>Start here</h3>
+        <ul>
+          <li><a href="#series">Lectures &amp; course facts</a></li>
+          <li><a href="#jan2027">January 2027 question set</a></li>
+          <li><a href="#cca">Practical work (CCA)</a></li>
+          <li><a href="#outcomes">Course outcomes</a></li>
+          <li><a href="#plan">Study time planner</a></li>
+          <li><a href="#routine">Exam preparation guide</a></li>
+          <li><a href="https://drive.google.com/file/d/16RgASSLS3svcIaaOZp4LEmkwx4zpVvSq/view" target="_blank" rel="noopener noreferrer">Syllabus (PDF)</a></li>
+          <li><a href="https://drive.google.com/file/d/15TDhohQO3wHU2UeLxHwSu1N5oUURhKK5/view" target="_blank" rel="noopener noreferrer">Textbook (PDF)</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://web.telegram.org/a/#-1003930242341" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://www.instagram.com/lokeshmrmysore/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/lokesh-m-r-b6880b169/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/lokeshmr23" target="_blank" rel="noopener noreferrer">GitHub repo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> Dr. Lokesh M R · 1BCS304 study page</span>
+      <!-- EDIT: change this date whenever you update the page -->
+      <span>Last updated: <time datetime="2026-11-10">10 November 2026</time></span>
+      <a class="to-top" href="#hero">Back to top
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- sticky mobile CTA -->
+<div class="mobile-cta">
+  <a class="btn btn-yt" href="#series">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    Start lectures
+  </a>
+  <a class="btn btn-primary" href="#jan2027">Jan 2027 set</a>
+</div>
+
+<script>
+const COURSE = {"name": "Operating Systems", "short": "Operating Systems", "code": "1BCS304", "doc_code": "BCS303", "semester": "III", "scheme": "2025", "course_type": "PCC", "credits": "03", "ltps": "3:0:0", "hours": 42, "pedagogy": "42 theory hours in the semester (L:T:P:SL:TW&amp;SL:TH = 42:0:0:48:90)", "cie": "50 marks — 25 internal assessment tests + 25 CCA", "see": "50 marks · 3 hours · theory", "total": "100 marks", "exam_nature": "Theory (SEE)", "textbook": "Abraham Silberschatz, Peter Baer Galvin, Greg Gagne — Operating System Principles, 9th Edition, Wiley-India, 2015", "references": ["Ann McHoes &amp; Ida M. Flynn — Understanding Operating Systems, 7th Edition, Cengage Learning", "D. M. Dhamdhere — Operating Systems: A Concept-Based Approach, 3rd Edition, McGraw-Hill, 2013", "William Stallings — Operating Systems: Internals and Design Principles, 7th Edition, Pearson"], "tools": [["Introduction to Operating System", "Video — printed in the syllabus' e-Resources block", "https://youtu.be/mXw9ruZaxzQ"], ["Different Types of Operating Systems", "Video — printed in the syllabus' e-Resources block", "https://youtu.be/vBURTt97EkA"], ["Process Synchronisation — lecture series", "YouTube playlist — printed in the syllabus", "https://www.youtube.com/watch?v=783KAB-tuE4&list=PLIemF3uozcAKTgsCIj82voMK3TMR0YE_f"], ["Introduction to Unix — Infosys Springboard", "Course — printed in the syllabus", "https://infyspringboard.onwingspan.com/web/en/login"]]};
+const OUTCOMES = [["CO1", "Recall the structure, functions, and services of an operating system."], ["CO2", "Explain process management concepts, CPU scheduling algorithms, and process synchronisation mechanisms."], ["CO3", "Apply appropriate CPU scheduling algorithms and process synchronisation techniques to solve operating system problems."], ["CO4", "Apply memory management techniques and deadlock-handling strategies to ensure efficient resource utilization."], ["CO5", "Explain file system organisation and secondary storage management techniques."], ["CO6", "Describe information protection mechanisms, security principles, and access control methods in operating systems."]];
+const MODULES = [{"id": 1, "title": "Introduction, System Structures and OS Services", "hours": 9, "co": "", "notes": "", "slides": "", "qbank": "", "topics": "What operating systems do, computer-system organization and architecture, OS structure and operations, process/memory/storage management; OS services, interfaces and system calls.", "book": "Chapter 1 (1.1–1.8), Chapter 2 (2.2–2.7)", "walkthrough": "https://youtu.be/QUq52VSZS10", "extras": [], "lectures": [{"code": "M1-L1", "topic": "What Operating Systems Do", "title": "OS What Operating Systems Do | M-01 | 1BCS304 Operating Systems | VTU 2025 scheme", "url": "https://youtu.be/FEIxxjKoLUQ"}, {"code": "M1-L2", "topic": "Computer System Organization: CPU, Controllers, Memory, Bus", "title": "Computer System Organization CPU Controllers Memory Bus | M1-2 | 1BCS304 Operating Systems | 2025 Scheme VTU", "url": "https://youtu.be/rZF1MOVcvyk"}]}, {"id": 2, "title": "Processes, Threads and CPU Scheduling", "hours": 8, "co": "", "notes": "", "slides": "", "qbank": "", "topics": "Process concept and scheduling, operations on processes, IPC; multithreading models, thread libraries and issues; scheduling criteria and algorithms, thread and multiple-processor scheduling.", "book": "Chapter 3 (3.1–3.4), Chapter 4 (4.1, 4.3, 4.4, 4.6), Chapter 5 (5.1–5.5)", "walkthrough": "https://youtu.be/rdGSRBKAapg", "extras": [], "lectures": []}, {"id": 3, "title": "Synchronization and Deadlocks", "hours": 9, "co": "", "notes": "", "slides": "", "qbank": "", "topics": "The critical-section problem, Peterson's solution, synchronization hardware, semaphores and the classical problems; deadlock characterization, prevention, avoidance, detection and recovery.", "book": "Chapter 6 (6.1–6.4, 6.6, 6.7), Chapter 7 (7.1–7.7)", "walkthrough": "https://youtu.be/5ZfJm_YEq2c", "extras": [], "lectures": []}, {"id": 4, "title": "Memory Management and Virtual Memory", "hours": 8, "co": "", "notes": "", "slides": "", "qbank": "", "topics": "Swapping, contiguous allocation, paging, page-table structures and segmentation; demand paging, copy-on-write, page replacement, frame allocation and thrashing.", "book": "Chapter 8 (8.1–8.6), Chapter 9 (9.1–9.6)", "walkthrough": "https://youtu.be/DdYVpbaGyJE", "extras": [], "lectures": []}, {"id": 5, "title": "File Systems, Mass Storage and Protection", "hours": 8, "co": "", "notes": "", "slides": "", "qbank": "", "topics": "File concept, access methods, directory and disk structure, mounting and sharing; file-system structure and implementation, allocation methods, free space management; mass-storage structure, disk scheduling and management.", "book": "Chapter 10 (10.1–10.5), Chapter 11 (11.1–11.5), Chapter 12 (12.1–12.5)", "walkthrough": "", "extras": [], "lectures": []}];
+const PLANNER = {"perModuleBaseHours": [9, 8, 9, 8, 8], "multiplier": 2.5, "videoMinutesPerLecture": null};
+
+/* ============================================================================
+   =======================  APPLICATION CODE (no edits)  =======================
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  /* ---------------------------------------------------------------- THEME */
+  const root = document.documentElement;
+  const themeBtn = $("#themeToggle");
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("lmr-theme"); } catch (e) { savedTheme = null; }
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const dark = theme === "dark";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function () {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("lmr-theme", next); } catch (e) {}
+  });
+
+  /* ------------------------------------------------------- HEADER + MOBILE */
+  const header = $("#siteHeader");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const menuBtn = $("#menuBtn");
+  const mobileNav = $("#mobileNav");
+  menuBtn.addEventListener("click", function () {
+    const open = mobileNav.hasAttribute("hidden");
+    if (open) { mobileNav.removeAttribute("hidden"); } else { mobileNav.setAttribute("hidden", ""); }
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  });
+  $$("#mobileNav a").forEach((a) => a.addEventListener("click", function () {
+    mobileNav.setAttribute("hidden", "");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+
+  /* ----------------------------------------------------------- SCROLL SPY */
+  const navLinks = $$("#navList a");
+  const sectionEls = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window && sectionEls.length) {
+    const spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sectionEls.forEach((s) => spy.observe(s));
+  }
+
+  /* ------------------------------------------------------------ FOOTER YR */
+  $("#year").textContent = new Date().getFullYear();
+
+  /* ============================================== 5) VIDEO LECTURES */
+  const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const EXT_SVG  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+  const accordion = $("#moduleAccordion");
+  const watchedSet = new Set();          // in-memory only (resets on reload)
+
+  const totalLectures = MODULES.reduce((n, m) => n + m.lectures.length, 0);
+
+  function lectureCard(moduleId, lec) {
+    const hasUrl = !!(lec.url && lec.url.trim());
+    const id = "watch-" + lec.code;
+    const badge = hasUrl ? "" : '<span class="badge-soon">Coming soon</span>';
+
+    const head = hasUrl
+      ? '<a class="lec-link" href="' + escapeHtml(lec.url) + '" target="_blank" rel="noopener noreferrer">'
+      : '<div class="lec-link is-disabled" aria-disabled="true">';
+
+    const inner = '<span class="lec-play">' + (hasUrl ? PLAY_SVG : PLAY_SVG) + '</span>' +
+      '<span class="lec-body">' +
+        '<span class="lec-code">' + escapeHtml(lec.code) + '</span>' +
+        '<span class="lec-topic">' + escapeHtml(lec.topic) + '</span>' +
+        (lec.title ? '<span class="lec-yt-title">' + escapeHtml(lec.title) + '</span>' : '') +
+        (hasUrl ? '<span class="watch-link">Watch on YouTube ' + EXT_SVG + '</span>' : badge) +
+      '</span>';
+
+    return '<li class="lec-card' + (hasUrl ? "" : " disabled") + '" data-code="' + escapeHtml(lec.code) + '" ' +
+      'data-search="' + escapeHtml((lec.code + " " + lec.topic + " " + (lec.title || "")).toLowerCase()) + '">' +
+      head + inner + (hasUrl ? '</a>' : '</div>') +
+      '<div class="lec-foot">' +
+        '<label class="watched" for="' + id + '">' +
+          '<input type="checkbox" id="' + id + '" data-watch="' + escapeHtml(lec.code) + '" />' +
+          '<span>Mark as watched</span>' +
+        '</label>' +
+        badge +
+      '</div>' +
+    '</li>';
+  }
+
+  function topicsBlock(m) {
+    if (!m.topics) return "";
+    return '<div class="mod-topics">' +
+        '<span class="mod-topics-head"><b>Syllabus topics</b>' +
+          (m.book ? '<span class="chip">' + escapeHtml(m.book) + '</span>' : '') +
+        '</span>' +
+        '<p>' + escapeHtml(m.topics) + '</p>' +
+      '</div>';
+  }
+
+  function moduleBody(m) {
+    if (!m.lectures.length) {
+      return topicsBlock(m) + resourcePills(m) +
+        '<div class="acc-soon">' +
+          '<strong>Lecture-by-lecture videos for this module are not published yet.</strong>' +
+          '<p>The January 2027 walkthrough covers the whole module in one sitting while the lecture series is being recorded.</p>' +
+          (m.walkthrough
+            ? '<a class="btn btn-yt btn-sm" href="' + escapeHtml(m.walkthrough) + '" target="_blank" rel="noopener noreferrer">Watch the Module ' + m.id + ' walkthrough</a>'
+            : '') +
+        '</div>';
+    }
+    return topicsBlock(m) + resourcePills(m) +
+      '<div class="acc-progress">' +
+        '<span data-mod-text="' + m.id + '">0 / ' + m.lectures.length + ' watched</span>' +
+        '<span class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + m.lectures.length + '" aria-valuenow="0" aria-label="Module ' + m.id + ' progress" data-mod-bar="' + m.id + '"><i></i></span>' +
+      '</div>' +
+      '<ul class="lec-list">' + m.lectures.map((l) => lectureCard(m.id, l)).join("") + '</ul>';
+  }
+
+  function renderModules() {
+    accordion.innerHTML = MODULES.map(function (m, i) {
+      return '<div class="acc-item" data-module="' + m.id + '"' + (i === 0 ? " open" : "") + '>' +
+        '<button class="acc-head" type="button" data-mod-search="' + escapeHtml(((m.title || "") + " " + (m.topics || "") + " " + (m.book || "") + " module " + m.id).toLowerCase()) + '" aria-expanded="' + (i === 0) + '" aria-controls="panel-' + m.id + '">' +
+          '<span class="acc-num" aria-hidden="true">M' + m.id + '</span>' +
+          '<span class="acc-title">' +
+            '<strong>Module ' + m.id + ' — ' + escapeHtml(m.title) + '</strong>' +
+            '<span class="acc-sub">' +
+              '<span class="chip">' + m.hours + ' hours</span>' +
+              (m.co ? '<span class="chip co">' + escapeHtml(m.co) + '</span>' : '') +
+              '<span class="chip">' + (m.lectures.length
+                ? m.lectures.length + (m.lectures.length === 1 ? ' lecture' : ' lectures')
+                : 'lectures coming soon') + '</span>' +
+            '</span>' +
+          '</span>' +
+          '<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+        '</button>' +
+        '<div class="acc-body" id="panel-' + m.id + '">' + moduleBody(m) + '</div>' +
+      '</div>';
+    }).join("");
+
+    // accordion behaviour
+    $$(".acc-head", accordion).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const item = btn.closest(".acc-item");
+        const open = item.hasAttribute("open");
+        if (open) { item.removeAttribute("open"); } else { item.setAttribute("open", ""); }
+        btn.setAttribute("aria-expanded", String(!open));
+      });
+    });
+
+    // watched checkboxes
+    $$("input[data-watch]", accordion).forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        const code = cb.getAttribute("data-watch");
+        if (cb.checked) { watchedSet.add(code); } else { watchedSet.delete(code); }
+        cb.closest(".lec-card").classList.toggle("watched-state", cb.checked);
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    // per module
+    MODULES.forEach(function (m) {
+      const done = m.lectures.filter((l) => watchedSet.has(l.code)).length;
+      const bar = $('[data-mod-bar="' + m.id + '"]');
+      const txt = $('[data-mod-text="' + m.id + '"]');
+      if (bar) {
+        bar.setAttribute("aria-valuenow", String(done));
+        bar.firstElementChild.style.width = (m.lectures.length ? (done / m.lectures.length) * 100 : 0) + "%";
+      }
+      if (txt) txt.textContent = done + " / " + m.lectures.length + " watched";
+    });
+    // overall
+    const done = watchedSet.size;
+    const pct = totalLectures ? (done / totalLectures) * 100 : 0;
+    $("#overallText").textContent = done + " / " + totalLectures + " watched";
+    $("#overallBar").style.width = pct + "%";
+    const wrap = $("#overallBarWrap");
+    wrap.setAttribute("aria-valuenow", String(Math.round(pct)));
+    wrap.parentElement.setAttribute("aria-label", "Overall progress: " + done + " of " + totalLectures + " lectures watched");
+  }
+
+  /* search */
+  const search = $("#lecSearch");
+  const noResults = $("#lecNoResults");
+  function applySearch() {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    $$(".acc-item", accordion).forEach(function (item) {
+      let shown = 0;
+      const head = $(".acc-head", item);
+      const modHit = !q || (head && head.getAttribute("data-mod-search") || "").indexOf(q) !== -1;
+      $$(".lec-card", item).forEach(function (card) {
+        const hit = !q || card.getAttribute("data-search").indexOf(q) !== -1;
+        card.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (modHit && q) { shown = Math.max(shown, 1); }
+      visible += shown;
+      item.hidden = shown === 0;
+      if (q && shown > 0) {
+        item.setAttribute("open", "");
+        $(".acc-head", item).setAttribute("aria-expanded", "true");
+      }
+    });
+    if (noResults) noResults.classList.toggle("show", visible === 0);
+  }
+  search.addEventListener("input", applySearch);
+  search.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { search.value = ""; applySearch(); }
+  });
+
+  /* expand / collapse all */
+  const expandBtn = $("#expandAll");
+  expandBtn.addEventListener("click", function () {
+    const items = $$(".acc-item", accordion).filter((i) => !i.hidden);
+    const anyClosed = items.some((i) => !i.hasAttribute("open"));
+    items.forEach(function (i) {
+      if (anyClosed) { i.setAttribute("open", ""); } else { i.removeAttribute("open"); }
+      $(".acc-head", i).setAttribute("aria-expanded", String(anyClosed));
+    });
+    expandBtn.textContent = anyClosed ? "Collapse all modules" : "Expand all modules";
+  });
+
+  renderModules();
+
+  /* -------------------------------------------------- lazy YouTube players
+     Any element with class "player-frame" + data-video-id gets a poster
+     facade. The real iframe is created only when the user clicks play, so
+     the page stays fast on mobile data. Works for 1..n players. */
+  $$(".player-frame").forEach(function (frame) {
+    const facade = frame.querySelector(".player-facade");
+    if (!facade) return;
+    facade.addEventListener("click", function () {
+      const vid = frame.getAttribute("data-video-id");
+      if (!vid) return;
+      /* YouTube blocks embeds when the page is opened straight from disk
+         (file://). In that case send the viewer to YouTube instead of
+         showing a broken player. Hosted pages embed normally. */
+      if (window.location.protocol === "file:") {
+        window.open("https://www.youtube.com/watch?v=" + vid, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0";
+      iframe.title = (frame.closest("section") || document).id === "hero"
+        ? "Lecture video — 1BCS304 Operating Systems"
+        : "Exam preparation walkthrough — 1BCS304 Operating Systems";
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("loading", "lazy");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.innerHTML = "";
+      frame.appendChild(iframe);
+    });
+  });
+
+  /* --------------------- January 2027: switch between the five players
+     Every walkthrough has its own poster facade (one .player-frame each), so
+     the lazy-player code above already makes all five playable in-page. These
+     buttons just choose which facade is on screen. */
+  const j27List = $("#j27Playlist");
+  if (j27List) {
+    const j27Frames = $$(".player-frame", $(".j27-stack"));
+    const j27Cap = $("#j27Caption");
+    const j27Yt = $("#j27Yt");
+    $$(".j27-pl", j27List).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const mod = btn.getAttribute("data-mod");
+        if (!mod) return;
+        j27Frames.forEach(function (f) {
+          f.hidden = f.getAttribute("data-mod") !== mod;
+        });
+        $$(".j27-pl", j27List).forEach(function (b) {
+          const on = b === btn;
+          b.setAttribute("aria-pressed", String(on));
+          const em = b.querySelector("em");
+          if (em) em.textContent = on ? "NOW PLAYING" : "PLAY";
+        });
+        const title = btn.getAttribute("data-title") || "";
+        if (j27Cap) j27Cap.textContent = title;
+        if (j27Yt) j27Yt.setAttribute("href", "https://youtu.be/" + btn.getAttribute("data-video-id"));
+        const now = $("#j27Now");
+        if (now) now.textContent = "Module " + mod.slice(1) + " — " + title;
+      });
+    });
+  }
+
+  /* -------------------------- hero module chips: open the chosen module */
+  $$("[data-open-module]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      const id = chip.getAttribute("data-open-module");
+      const item = document.querySelector('.acc-item[data-module="' + id + '"]');
+      if (!item) return;
+      $$(".acc-item", accordion).forEach(function (it) {
+        it.removeAttribute("open");
+        const h = it.querySelector(".acc-head");
+        if (h) h.setAttribute("aria-expanded", "false");
+      });
+      item.setAttribute("open", "");
+      const head = item.querySelector(".acc-head");
+      if (head) head.setAttribute("aria-expanded", "true");
+    });
+  });
+
+  /* ==================================== 6) VTU STUDY TIME PLANNER */
+  const planModulesEl = $("#planModules");
+  const plannerForm = $("#plannerForm");
+  const daysInput = $("#daysLeft");
+  const hoursInput = $("#hoursPerDay");
+  const planResults = $("#planResults");
+  const planSummary = $("#planSummary");
+
+  // build module checkboxes
+  planModulesEl.innerHTML = MODULES.map(function (m) {
+    return '<label class="mod-check" for="plan-m' + m.id + '">' +
+      '<input type="checkbox" id="plan-m' + m.id + '" value="' + m.id + '" checked />' +
+      '<span><strong>M' + m.id + '</strong> &middot; ' + escapeHtml(m.title) + ' <span class="chip" style="font-size:.64rem">' + m.hours + '&nbsp;h</span></span>' +
+    '</label>';
+  }).join("");
+
+  // base hours per module: real video durations if provided, else syllabus hours
+  function baseHours(m) {
+    // Real video durations are used when provided; otherwise syllabus hours apply.
+    if (PLANNER.videoMinutesPerLecture && m.lectures.length) {
+      return (m.lectures.length * PLANNER.videoMinutesPerLecture) / 60;
+    }
+    return PLANNER.perModuleBaseHours[m.id - 1] != null ? PLANNER.perModuleBaseHours[m.id - 1] : m.hours;
+  }
+  function recommendedHours(m) { return baseHours(m) * PLANNER.multiplier; }
+  const fmt = (n) => (Math.round(n * 10) / 10).toString();
+
+  function selectedModules() {
+    return MODULES.filter(function (m) { return $("#plan-m" + m.id).checked; });
+  }
+
+  function buildPlan(e) {
+    if (e) e.preventDefault();
+    const days = Math.max(1, Math.min(365, Math.round(Number(daysInput.value) || 0)));
+    const perDay = Math.max(0.5, Math.min(16, Number(hoursInput.value) || 0));
+    daysInput.value = days; hoursInput.value = perDay;
+
+    const mods = selectedModules();
+    if (!mods.length) {
+      planResults.hidden = true;
+      planSummary.textContent = "Select at least one module to build a plan.";
+      return;
+    }
+
+    const available = days * perDay;
+    const recommended = mods.reduce((s, m) => s + recommendedHours(m), 0);
+    const deficit = recommended - available;
+    const daysNeeded = Math.ceil(recommended / perDay);
+
+    /* KPIs */
+    $("#kpiAvailable").innerHTML = fmt(available) + ' <small>h</small>';
+    $("#kpiRecommended").innerHTML = fmt(recommended) + ' <small>h</small>';
+    $("#kpiPerDay").innerHTML = fmt(perDay) + ' <small>h/day</small>';
+    $("#kpiDays").innerHTML = Math.min(days, daysNeeded) + ' <small>of ' + days + '</small>';
+
+    /* alert */
+    const warnIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>';
+    const okIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    if (deficit > 0) {
+      $("#planAlert").innerHTML = '<div class="alert alert-warn">' + warnIcon +
+        '<span><strong>Your available time is less than the recommended time.</strong> You have ' + fmt(available) +
+        ' h but the selected modules need about ' + fmt(recommended) + ' h (' + fmt(deficit) +
+        ' h short). You would need roughly ' + daysNeeded + ' days at ' + fmt(perDay) +
+        ' h/day. Try adding study hours, adding days, or dropping one module — then rebuild the plan.</span></div>';
+    } else {
+      $("#planAlert").innerHTML = '<div class="alert alert-ok">' + okIcon +
+        '<span><strong>You have enough time.</strong> ' + fmt(available) + ' h available against ' + fmt(recommended) +
+        ' h recommended — about ' + fmt(available - recommended) + ' h spare for revision and previous papers.</span></div>';
+    }
+
+    /* per-module table */
+    $("#planModuleTable").innerHTML = mods.map(function (m) {
+      return '<tr><td><strong>M' + m.id + '</strong> ' + escapeHtml(m.title) + '</td>' +
+        '<td>' + fmt(baseHours(m)) + ' h</td>' +
+        '<td><strong>' + fmt(recommendedHours(m)) + ' h</strong></td></tr>';
+    }).join("");
+
+    /* day-by-day schedule */
+    const steps = [
+      { label: "Step 1 — Watch the lectures in session order", share: 0.5 },
+      { label: "Step 2 — Write short notes (one page per lecture)", share: 0.25 },
+      { label: "Step 3 — Tutorial problems + previous VTU papers", share: 0.25 }
+    ];
+
+    // Build the task queue first: 3 practice steps per module (watch / notes / solve).
+    // Then pack the queue into days of `perDay` hours. Whatever does not fit is
+    // surfaced as an overflow notice instead of being silently dropped.
+    const tasks = [];
+    mods.forEach(function (m) {
+      const rec = recommendedHours(m);
+      steps.forEach(function (s) {
+        const hrs = rec * s.share;
+        if (hrs > 0.05) tasks.push({ module: "M" + m.id, moduleTitle: m.title, label: s.label, hours: hrs });
+      });
+    });
+
+    // Distribute hours across days. Skip days entirely when the user asks for
+    // more days than they need (e.g. 60 days for 10 h of work), so the
+    // schedule stays realistic instead of spreading 20 minutes a day.
+    const totalHours = tasks.reduce((sum, t) => sum + t.hours, 0);
+    const studyDays = Math.max(1, Math.min(days, Math.ceil(totalHours / perDay)));
+    const hoursPerStudyDay = totalHours / studyDays;
+
+    // Schedule rows are emitted in module/step order, then mapped onto calendar
+    // days. If there are more days than study days, the remaining ones become
+    // "flex + revision" days instead of being ignored.
+    const studyRows = [];
+    let dayIdx = 1, remaining = hoursPerStudyDay, current = [];
+    tasks.forEach(function (t) {
+      let hrs = t.hours;
+      while (hrs > 0.001) {
+        const use = Math.min(remaining, hrs);
+        current.push({ module: t.module, moduleTitle: t.moduleTitle, label: t.label });
+        hrs -= use;
+        remaining -= use;
+        if (remaining <= 0.05) {
+          studyRows.push({ items: current });
+          current = []; dayIdx++; remaining = hoursPerStudyDay;
+        }
+      }
+    });
+    if (current.length) studyRows.push({ items: current });
+    const carryOver = 0; // every task always fits: studyDays is derived from totalHours
+
+    // calendar mapping: first study day is day 1, last study day is exam-eve
+    const step = studyRows.length > 1 ? (days - 1) / (studyRows.length - 1) : 0;
+    const rows = studyRows.map(function (r, i) {
+      return { day: Math.min(days, Math.max(1, Math.round(1 + i * step))), items: r.items, type: "study" };
+    });
+
+    // leftover calendar days -> flexible revision days, one module each
+    const usedDays = {};
+    rows.forEach(function (r) { usedDays[r.day] = true; });
+    const labels = mods.map((m) => ({ module: "M" + m.id, moduleTitle: m.title }));
+    let cycle = 0, leftDays = 0;
+    for (let d = 1; d <= days; d++) {
+      if (usedDays[d]) continue;
+      leftDays++;
+      const m = labels[cycle++ % labels.length];
+      rows.push({
+        day: d,
+        type: "revision",
+        items: [{ module: m.module, moduleTitle: m.moduleTitle, label: "Step 4 — Revise with one-page summary + quiz session" }]
+      });
+    }
+    rows.sort(function (a, b) { return a.day - b.day; });
+
+    let lastDay = 0;
+    $("#planSchedule").innerHTML = rows.map(function (r) {
+      const seen = {};
+      const focus = [];
+      r.items.forEach(function (it) {
+        if (!seen[it.module]) { seen[it.module] = 1; focus.push({ module: it.module, title: it.moduleTitle }); }
+      });
+      const steps_ = r.items.map((it) => it.label).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      const gap = r.day - (lastDay || 0);
+      const tag = (gap > 1) ? ' <span class="small muted">(' + gap + 'd)</span>' : '';
+      lastDay = r.day;
+      return '<tr><td class="d-day">Day ' + r.day + tag + '</td>' +
+        '<td>' + focus.map(function (f) {
+          return '<strong>' + f.module + '</strong>' + (f.title ? ' · ' + escapeHtml(f.title) : '');
+        }).join('<br />') + '</td>' +
+        '<td>' + steps_.join('<br />') + '</td></tr>';
+    }).join("") +
+    (carryOver > 0.05
+      ? '<tr><td class="d-day" style="color:#8a5a0f">Overflow</td><td>All selected</td>' +
+        '<td><strong>' + fmt(carryOver) + ' h of work does not fit before the exam.</strong> ' +
+        'Add days or hours, or drop a module.</td></tr>'
+      : "");
+
+    planResults.hidden = false;
+    planSummary.textContent = "Plan built for " + mods.length + " module" + (mods.length > 1 ? "s" : "") +
+      ": " + studyRows.length + " working day" + (studyRows.length > 1 ? "s" : "") +
+      (leftDays > 0 ? " + " + leftDays + " revision/flex day" + (leftDays > 1 ? "s" : "") : "") +
+      ", spread over the " + days + " day" + (days > 1 ? "s" : "") + " you have.";
+  }
+
+  plannerForm.addEventListener("submit", buildPlan);
+  $("#planReset").addEventListener("click", function () {
+    daysInput.value = 14;
+    hoursInput.value = 3;
+    $$("#planModules input").forEach((cb) => { cb.checked = true; });
+    planResults.hidden = true;
+    planSummary.textContent = "Choose your options and select “Build my plan”.";
+  });
+  [daysInput, hoursInput].forEach((inp) => inp.addEventListener("change", function () {
+    if (!planResults.hidden) buildPlan();
+  }));
+  $$("#planModules input").forEach((cb) => cb.addEventListener("change", function () {
+    if (!planResults.hidden) buildPlan();
+  }));
+
+  // first paint: show a plan so the section is never empty
+  buildPlan();
+
+  /* ------------------------------------------- per-module resource pills */
+  function resourcePills(m) {
+    var out = [];
+    var iconDoc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M8 13h8M8 17h5"/></svg>';
+    var iconPlay = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    var iconSlides = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>';
+
+    (m.extras || []).forEach(function (pair) {
+      if (!pair || !pair[1]) return;
+      out.push('<a class="res-pill" href="' + escapeHtml(pair[1]) + '" target="_blank" rel="noopener noreferrer">' + iconPlay + escapeHtml(pair[0]) + '</a>');
+    });
+    if (m.walkthrough && m.lectures.length) {
+      out.push('<a class="res-pill" href="' + escapeHtml(m.walkthrough) + '" target="_blank" rel="noopener noreferrer">' + iconPlay + 'Jan 2027 walkthrough</a>');
+    }
+    if (m.notes) {
+      out.push('<a class="res-pill" href="' + escapeHtml(m.notes) + '" target="_blank" rel="noopener noreferrer">' + iconDoc + 'Module notes</a>');
+    }
+    if (m.slides) {
+      out.push('<a class="res-pill" href="' + escapeHtml(m.slides) + '" target="_blank" rel="noopener noreferrer">' + iconSlides + 'Classroom slides</a>');
+    }
+    return out.length ? '<div class="mod-res">' + out.join("") + '</div>' : "";
+  }
+
+  /* ------------------------------------------------- CO table + tools */
+  var coTable = $("#coTable");
+  if (coTable && typeof OUTCOMES !== "undefined") {
+    coTable.innerHTML = OUTCOMES.map(function (o) {
+      return "<tr>" +
+        '<td class="d-day"><span class="chip co">' + escapeHtml(o[0]) + "</span></td>" +
+        "<td>" + escapeHtml(o[1]) + "</td>" +
+      "</tr>";
+    }).join("");
+  }
+  /* -------- the 10 CCA programmes printed in the 2025 syllabus -------- */
+  var labTable = $("#labTable");
+  if (labTable && typeof LAB !== "undefined") {
+    labTable.innerHTML = LAB.programs.map(function (e, i) {
+      return "<tr>" +
+        '<td class="d-day">' + (i + 1) + "</td>" +
+        "<td>" + escapeHtml(e[0]) + "</td>" +
+        '<td class="small muted" style="white-space:nowrap">' + escapeHtml(e[1]) + "</td>" +
+      "</tr>";
+    }).join("");
+  }
+
+  var toolsRow = $("#toolsRow");
+  if (toolsRow && typeof COURSE !== "undefined" && COURSE.tools) {
+    toolsRow.innerHTML = COURSE.tools.map(function (t) {
+      return '<div class="tool-card">' +
+        '<div class="tool-body"><strong>' + escapeHtml(t[0]) + "</strong>" +
+        '<p class="small">' + escapeHtml(t[1]) + "</p></div>" +
+        '<a class="btn btn-primary btn-sm" href="' + escapeHtml(t[2]) + '" target="_blank" rel="noopener noreferrer">Open ' + escapeHtml(t[0]) + ' ' + EXT_SVG + "</a>" +
+      "</div>";
+    }).join("");
+  }
+
+  /* --------------------------------- question bank / notes / slides lists */
+  var DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>';
+
+  /* 1BCS304 does not index notes / slides / per-module banks, so the three
+     render helpers for those lists are not used here. The January 2027 section
+     and the CCA table are static HTML written by build_os304.py. */
+
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# ============================================================
+# Render Blueprint — Dr. Lokesh M R · 1BCS304 study page
+# Static site: no build step, no server, no database.
+# ============================================================
+services:
+  - type: web
+    name: os-1bcs304
+    runtime: static
+    staticPublishPath: .
+    autoDeployTrigger: commit
+    headers:
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /dr_lokesh_professor_new.png
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
